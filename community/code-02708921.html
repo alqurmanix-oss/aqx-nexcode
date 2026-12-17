@@ -214,9 +214,9 @@ const COMMUNITY_API=AQX_API_URL+"/functions/v1/nexcode-code-community",REVIEW_AP
 const T=Date.now();
 const DEMO={reviews:[{id:"d1",title:"نور",rating:5,review_body:"الصندوق أنيق وسهل التركيب، زاد التحميلات على مدونتي بشكل ملحوظ.",likes:12,dislikes:0,avatar_id:1,country_code:"EG",created_at:T-36e5,replies:[{display_name:"سلمى",reply_body:"جرّبته وأعجبني جدًا",avatar_id:5,created_at:T-18e5}]},{id:"d2",title:"كريم",rating:4,review_body:"تصميم جميل وخفيف.",likes:5,dislikes:1,avatar_id:3,country_code:"SA",created_at:T-72e5,replies:[]},{id:"d3",title:"ليلى",rating:5,review_body:"أفضل صندوق تحميل جربته حتى الآن!",likes:9,dislikes:0,avatar_id:6,country_code:"MA",created_at:T-9e6,replies:[]}],rooms:[{id:"r1",room_name:"تطوير وتحسين الصندوق",description:"أفكار لتحسين الألوان والحركة",privacy:"public",owner_name:"AQX",message_count:4,created_at:T-5e6}]};
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let data=null,rooms=[],filter="all",rate=5,active=null,sound=LS("aqx_snd",true),demo=false;
+let data=null,rooms=[],filter="all",rate=5,active=null,sound=LS("aqx_snd",true),demo=false,communityState={ideas:[],experiences:[],activity:[],leaders:[],my_rewards:[],poll:null};
 let me=LS("aqx_me",{xp:0,streak:0,last:"",giftDay:"",rev:0,rep:0,msg:0,room:0,idea:0,poll:"",likes:0});
-let ideas=LS("aqx_ideas",[{id:1,t:"أصوات ناعمة عند التحميل",v:14},{id:2,t:"ألوان إضافية للصندوق",v:9},{id:3,t:"تحريك الأيقونات عند التمرير",v:6}]),myV=LS("aqx_idea_votes",{}),cm=LS("aqx_cm",{}),nameAv=LS("aqx_nameav",{});
+let ideas=[],myV={},cm={},nameAv=LS("aqx_nameav",{});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dl=v=>{try{return new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium"}).format(new Date(v))}catch{return""}};
 const $=id=>document.getElementById(id);
@@ -238,10 +238,30 @@ function done(ico,t,x,voice){$("doneIco").textContent=ico;$("doneTitle").textCon
 const LV=["مستكشف","متحمّس","مبدع","نجم","متألق","سفير"];
 const BD=[["🌱","أول خطوة",m=>m.rev+m.rep+m.msg+m.room+m.idea>0],["✍️","صاحب رأي",m=>m.rev>=1],["🗣️","محاور لطيف",m=>m.msg>=3],["💡","صانع أفكار",m=>m.idea>=2],["🔥","شعلة متواصلة",m=>m.streak>=3],["🏠","منشئ غرف",m=>m.room>=1],["💎","نجم المجتمع",m=>m.xp>=200]];
 const lvlOf=x=>Math.min(5,Math.floor(Math.sqrt(x/25)));
-function xpAdd(n,why){const b=lvlOf(me.xp);me.xp+=n;SV("aqx_me",me);paintMe();toast("+"+n+" نقطة · "+why);if(lvlOf(me.xp)>b){setTimeout(()=>done("🏆","مستوى جديد: "+LV[lvlOf(me.xp)],"تقدمك رائع، واصل وستفتح المزيد.","مبروك، وصلت إلى مستوى جديد"),600)}}
+async function xpAdd(n,why){await refreshCommunityState();toast("+"+n+" نقطة · "+why)}
+function rewardCounts(){const counts={};(communityState.my_rewards||[]).forEach(x=>counts[x.action_key]=(counts[x.action_key]||0)+1);return counts}
+async function refreshCommunityState(){try{communityState=await api("community_state");applyCommunityState();}catch(e){toast("تعذر تحديث بيانات المجتمع")}}
+function applyCommunityState(){
+ const p=communityState.profile||{},r=rewardCounts();
+ me.xp=Number(p.xp||0);me.streak=Number(p.streak||0);
+ me.rev=r.review_create||0;me.rep=(r.review_reply||0)+(r.message_reply||0);
+ me.msg=r.send_message||0;me.room=r.create_room||0;me.idea=r.idea_create||0;me.poll=r.poll_vote||0;
+ ideas=communityState.ideas||[];
+ renderIdeas();renderPoll();renderExperiences();renderLeaders();ticker();
+}
+
 function paintMe(){const l=lvlOf(me.xp),cur=25*l*l,nxt=25*(l+1)*(l+1),p=l>=5?100:(me.xp-cur)/(nxt-cur)*100;$("meLvl").textContent="المستوى "+(l+1)+" · "+LV[l];$("xpBar").style.width=p+"%";$("xpTxt").textContent=me.xp+" نقطة"+(l<5?" · باقي "+(nxt-me.xp)+" للمستوى التالي":" · أعلى مستوى");$("streak").textContent=me.streak?"🔥 "+me.streak+" أيام متواصلة":"ابدأ سلسلة أيامك اليوم";$("bdgs").innerHTML=BD.map(b=>'<span class="bd '+(b[2](me)?"on":"")+'" title="'+b[1]+'">'+b[0]+" "+b[1]+"</span>").join("");const n=localStorage.getItem("aqx_community_display_name");if(n)$("meName").textContent=n;const a=selAv();if(a)$("meAv").innerHTML=avImg(a);missions();nCount()}
-function daily(){const d=new Date().toDateString();if(me.last!==d){const y=new Date(Date.now()-864e5).toDateString();me.streak=me.last===y?me.streak+1:1;me.last=d;SV("aqx_me",me);setTimeout(()=>xpAdd(5,"حضور اليوم"),1500)}const ok=me.giftDay!==d;$("chest").disabled=!ok;$("chestT").textContent=ok?"افتح هديتك اليومية":"عُد غدًا لهدية جديدة";$("chestS").textContent=ok?"نقاط مفاجئة بانتظارك":"هديتك اليوم وصلت ✓"}
-function gift(){const n=10+Math.floor(Math.random()*31);me.giftDay=new Date().toDateString();SV("aqx_me",me);S.gift&&snd("gift");daily();done("🎁","هديتك: "+n+" نقطة!","عُد غدًا لهدية جديدة وحافظ على سلسلتك.","مبروك، هديتك اليوم جاهزة");me.xp+=n;SV("aqx_me",me);paintMe()}
+async function daily(){
+ try{
+  const n=localStorage.getItem("aqx_community_display_name")||"زائر";
+  const r=await api("daily_claim",{display_name:n,avatar_id:selAv()});
+  me.xp=Number(r.xp||0);me.streak=Number(r.streak||0);
+  $("chest").disabled=!!r.gift_claimed;
+  $("chestT").textContent=r.gift_claimed?"عُد غدًا لهدية جديدة":"افتح هديتك اليومية";
+  $("chestS").textContent=r.gift_claimed?"هديتك اليوم وصلت ✓":"نقاط مفاجئة بانتظارك";
+  if(Number(r.gift_points||0)>0){S.gift&&snd("gift");done("🎁","هديتك: "+r.gift_points+" نقطة!","عُد غدًا لهدية جديدة وحافظ على سلسلتك.","مبروك، هديتك اليوم جاهزة");}
+ }catch(e){$("chest").disabled=true;$("chestT").textContent="تعذر الاتصال بالهدية";$("chestS").textContent="حاول مرة أخرى بعد قليل"}
+}
 /* ===== الصور والأعلام ===== */
 const AV=[["👩🏻‍🎤","#ffe6f0"],["👩🏽","#eee8ff"],["👦🏻","#e2f1ff"],["🧑🏽‍🦱","#e2f5ed"],["🌹","#fff0ee"],["🌺","#f2ecff"],["🐱","#fff3dc"],["🌟","#fff6d9"],["🦋","#e4f4ff"],["🚀","#efe8ff"],["🦄","#ffe8f6"],["👑","#fff4cf"]];
 const avSvg=i=>{const a=AV[i-1];return a?"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="'+a[1]+'"/><text x="50" y="68" font-size="54" text-anchor="middle">'+a[0]+'</text></svg>'):""},avImg=i=>i?'<img src="'+avSvg(i)+'" alt="">':"";
@@ -257,48 +277,144 @@ function setRate(n){rate=n;snd("like");stars()}
 /* ===== الاتصال ===== */
 async function api(action,p={}){const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action,guest_id:guest(),...p})});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"تعذر الاتصال بالمجتمع");return d}
 function guest(){let g=localStorage.getItem("aqx_nexcode_community_guest");if(!g){g=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();localStorage.setItem("aqx_nexcode_community_guest",g)}return g}
-async function load(){try{data=await api("overview");rooms=(await api("rooms")).rooms||[];demo=false;if(data.asset?.title)$("codeTitle").textContent=data.asset.title}catch(e){data={metrics:{},reviews:DEMO.reviews};rooms=DEMO.rooms;demo=true}
- const rv=data.reviews||[],m=data.metrics||{},cnt=Number(m.rating_count||rv.length),avg=Number(m.rating_average||(rv.reduce((s,r)=>s+Number(r.rating),0)/(rv.length||1)));
- $("ratingValue").textContent=cnt?avg.toFixed(1):"—";$("reviewCount").textContent=cnt;$("roomCount").textContent=rooms.length;
- renderReviews();renderRooms();renderLeaders();nCount();ticker()}
+async function load(){
+ try{
+  const [overview,roomData,state]=await Promise.all([api("overview"),api("rooms"),api("community_state")]);
+  data=overview;rooms=roomData.rooms||[];communityState=state;demo=false;
+  if(data.asset?.title)$("codeTitle").textContent=data.asset.title;
+  applyCommunityState();renderReviews();renderRooms();$("roomCount").textContent=rooms.length;nCount();
+ }catch(e){
+  demo=false;data={metrics:{},reviews:[]};rooms=[];communityState={ideas:[],experiences:[],activity:[],leaders:[],my_rewards:[],poll:null};
+  $("ratingValue").textContent="—";$("reviewCount").textContent="0";$("roomCount").textContent="0";
+  renderReviews();renderRooms();renderIdeas();renderPoll();renderExperiences();renderLeaders();ticker();
+  toast("تعذر تحميل بيانات المجتمع من المحرك. لا توجد بيانات تجريبية معروضة.");
+ }
+}
+
 function ticker(){const l=["✦ رأيك اليوم يصنع نسخة الغد","🔥 حافظ على سلسلة أيامك واجمع الأوسمة","💡 فكرة واحدة منك قد تتحول إلى ميزة للجميع","🎁 هديتك اليومية تنتظرك في الأعلى","🌍 أصدقاء من كل بلد يشاركون تجاربهم الآن","🏅 تصدّر لوحة المتألقين بالمراجعات والردود"];(data.reviews||[]).slice(0,3).forEach(r=>l.push("💬 "+esc(r.title||"زائر")+" قيّم الكود "+r.rating+" من 5"));$("tickTxt").innerHTML=l.map(x=>"<span>"+x+"</span>").join("")}
 function renderReviews(){let rows=(data.reviews||[]).slice();if(filter==="helpful")rows.sort((a,b)=>(b.likes-b.dislikes)-(a.likes-a.dislikes));if(filter==="recent")rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));const root=$("reviewsList");
  if(!rows.length){root.innerHTML='<div class="empty"><div style="font-size:40px">✍️</div><b>مساحتك الأولى هنا</b>كن صاحب أول مراجعة واكسب وسام «أول خطوة».</div>';return}
  root.innerHTML=rows.map(r=>{const rp=(r.replies||[]).map(x=>'<div class="rep"><b>'+esc(x.display_name||"زائر")+'</b> · '+dl(x.created_at)+'<div>'+esc(x.reply_body)+'</div></div>').join("");
  return'<article class="rc" id="review-'+r.id+'"><div class="person"><div class="av">'+(avImg(r.avatar_id)||esc((r.title||"ز")[0]))+'</div><div><b>'+esc(r.title||"زائر")+'</b><small>'+dl(r.created_at)+'</small>'+fl(r.country_code)+'</div></div><div class="stars">'+"★".repeat(r.rating)+"☆".repeat(5-r.rating)+'</div><p class="body">'+esc(r.review_body)+'</p><div class="acts"><button class="act '+(r.my_vote==1?"sel":"")+'" onclick="vote(\''+r.id+'\',1)">👍 أعجبني '+(r.likes||0)+'</button><button class="act '+(r.my_vote==-1?"sel":"")+'" onclick="vote(\''+r.id+'\',-1)">👎 لم يعجبني '+(r.dislikes||0)+'</button><button class="act" onclick="shareText(\'مراجعة من '+esc(r.title||"زائر").replace(/'/g,"")+'\',\'قرأت مراجعة رائعة لصندوق القرماني الذهبي، شاهدها وشاركنا رأيك 💬\',\'review='+r.id+'\')">↗ شارك</button><button class="act" onclick="replyForm(\''+r.id+'\')">↩ رد ('+(r.replies||[]).length+')</button></div>'+rp+'<div id="rb-'+r.id+'"></div></article>'}).join("")}
-async function vote(id,v){snd("like");if(demo){const r=data.reviews.find(x=>x.id===id);if(r){r.likes=(r.likes||0)+(v==1?1:0);r.dislikes=(r.dislikes||0)+(v==-1?1:0);renderReviews();xpAdd(2,"تفاعل")}return}const c=data.reviews.find(r=>r.id===id);try{await api("vote_review",{review_id:id,vote:c?.my_vote==v?0:v});me.likes++;await load();xpAdd(2,"تفاعل")}catch(e){toast(e.message)}}
+async function vote(id,v){
+ try{const c=data.reviews.find(r=>r.id===id);await api("vote_review",{review_id:id,vote:c?.my_vote==v?0:v,display_name:localStorage.getItem("aqx_community_display_name")||"زائر"});await load();snd("like")}
+ catch(e){toast(e.message)}
+}
+
 function replyForm(id){const b=$("rb-"+id);if(b.innerHTML){b.innerHTML="";return}b.innerHTML='<div class="rform"><input id="rn-'+id+'" placeholder="اسمك" maxlength="40" value="'+esc(localStorage.getItem("aqx_community_display_name")||"")+'"><div class="avs" id="rap-'+id+'"></div><textarea id="rt-'+id+'" rows="2" maxlength="2000" placeholder="اكتب ردك…"></textarea><button class="btn pri" onclick="sendReply(\''+id+'\')">نشر الرد</button></div>';avPicker("rap-"+id)}
 async function sendReply(id){const n=$("rn-"+id).value.trim(),t=$("rt-"+id).value.trim();if(n.length<2||!t)return toast("اكتب اسمك وردك أولًا");localStorage.setItem("aqx_community_display_name",n);if(demo){const r=data.reviews.find(x=>x.id===id);r.replies.push({display_name:n,reply_body:t,avatar_id:selAv(),created_at:Date.now()})}else{try{await api("reply_review",{review_id:id,display_name:n,reply_body:t,avatar_id:selAv()});await load()}catch(e){return toast(e.message)}}me.rep++;renderReviews();renderLeaders();xpAdd(10,"رد جميل");done("💌","وصل ردك","شكرًا لإثراء النقاش.","وصل ردك، شكراً لك")}
 async function shareText(title,text,hash){const u=new URL(location.href);u.hash=hash;try{if(navigator.share)await navigator.share({title,text,url:u.toString()});else{await navigator.clipboard.writeText(text+" "+u);toast("تم نسخ الرابط")}}catch(e){}}
 function sharePage(){shareText(document.title,"انضم لمجتمع صندوق القرماني الذهبي واجمع نقاطك ✨","")}
 function renderRooms(){$("roomsList").innerHTML=rooms.length?rooms.map(r=>'<article class="room"><div style="display:flex;justify-content:space-between"><h3>'+esc(r.room_name)+'</h3><span class="tag '+(r.privacy==="public"?"":"pv")+'">'+(r.privacy==="public"?"عامة":"خاصة")+'</span></div><p>'+esc(r.description||"غرفة نقاش حول الكود")+'</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mut)"><span>'+esc(r.owner_name||"زائر")+' · '+Number(r.message_count||0)+' رسالة</span><button class="btn pri" onclick="enterRoom(\''+r.id+'\')">ادخل الغرفة</button></div></article>').join(""):'<div class="empty" style="grid-column:1/-1"><div style="font-size:40px">🚪</div><b>لا غرف بعد</b>افتح أول غرفة واجمع المهتمين حولك.</div>'}
-function renderLeaders(){const m={};(data.reviews||[]).forEach(r=>{const k=r.title||"زائر";m[k]=m[k]||{n:k,p:0,a:r.avatar_id,c:r.country_code};m[k].p+=30+(r.likes||0)*2;(r.replies||[]).forEach(x=>{const j=x.display_name||"زائر";m[j]=m[j]||{n:j,p:0,a:x.avatar_id};m[j].p+=10})});const a=Object.values(m).sort((x,y)=>y.p-x.p).slice(0,8);$("leadList").innerHTML=a.length?a.map((x,i)=>'<div class="li"><div class="medal">'+(["🥇","🥈","🥉"][i]||i+1)+'</div><div class="av">'+(avImg(x.a)||esc(x.n[0]))+'</div><div><b>'+esc(x.n)+'</b>'+(x.c?'<br>'+fl(x.c):'')+'</div><span class="pts">'+x.p+' نقطة</span></div>').join(""):'<div class="empty"><b>المنصة بانتظار أول نجم</b>اكتب مراجعة لتظهر هنا.</div>'}
+function renderLeaders(){
+ const a=(communityState.leaders||[]).slice(0,8);
+ $("leadList").innerHTML=a.length?a.map((x,i)=>'<div class="li"><div class="medal">'+(["🥇","🥈","🥉"][i]||i+1)+'</div><div class="av">'+(avImg(x.avatar_id)||esc((x.display_name||"ز")[0]))+'</div><div><b>'+esc(x.display_name||"زائر")+'</b></div><span class="pts">'+Number(x.xp||0)+' نقطة</span></div>').join(""):'<div class="empty"><b>المنصة بانتظار أول نجم</b>شارك في المجتمع لتظهر هنا.</div>';
+}
+function renderExperiences(){
+ const root=$("gal");if(!root)return;const rows=communityState.experiences||[];
+ root.innerHTML=rows.length?rows.map(x=>'<article class="exp"><img src="'+esc(x.image_url)+'" alt="تجربة '+esc(x.display_name)+'"><div><b>'+esc(x.display_name)+'</b><p>'+esc(x.caption||"")+'</p><small>'+dl(x.created_at)+'</small></div></article>').join(""):'<div class="empty">شارك أول صورة لتجربتك مع الكود.</div>';
+}
+
 /* ===== الإرسال ===== */
-async function submitReview(){const n=$("reviewName").value.trim(),b=$("reviewText").value.trim();if(n.length<2||!b)return toast("اكتب اسمك ومراجعتك أولًا");localStorage.setItem("aqx_community_display_name",n);const btn=$("sendReview");
- if(demo){data.reviews.unshift({id:"l"+Date.now(),title:n,rating:rate,review_body:b,likes:0,dislikes:0,avatar_id:selAv(),country_code:myCountry(),created_at:Date.now(),replies:[]});closeModal("reviewModal");$("reviewText").value="";me.rev++;renderReviews();renderLeaders();xpAdd(30,"مراجعة جديدة");return done("🌟","مراجعتك الآن بين الجميع","شكرًا لك، رأيك يصنع فرقًا حقيقيًا ✨","وصلت مراجعتك، شكراً لك")}
- btn.disabled=true;btn.textContent="جارٍ الفحص…";try{const r=await fetch(REVIEW_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({asset_id:CODE_ID,guest_id:guest(),title:n,review_body:b,rating:rate,avatar_id:selAv(),country_code:myCountry()})});const j=await r.json();if(!r.ok)throw new Error(j.message||j.error||"تعذر الإرسال");closeModal("reviewModal");$("reviewText").value="";if(j.status==="approved"){me.rev++;await load();xpAdd(30,"مراجعة جديدة");done("🌟","مراجعتك الآن بين الجميع","شكرًا لك، رأيك يصنع فرقًا حقيقيًا ✨","وصلت مراجعتك، شكراً لك")}else toast(j.message||"لم تجتز المراجعة قواعد النشر")}catch(e){toast(e.message)}finally{btn.disabled=false;btn.textContent="إرسال المراجعة"}}
-async function createRoom(){const rn=$("roomName").value.trim(),ds=$("roomDesc").value.trim(),pv=$("roomType").value,dn=$("roomOwner").value.trim();if(rn.length<3||dn.length<2)return toast("اكتب اسم الغرفة واسمك");localStorage.setItem("aqx_community_display_name",dn);
- if(demo){rooms.unshift({id:"lr"+Date.now(),room_name:rn,description:ds,privacy:pv,owner_name:dn,message_count:0,created_at:Date.now()});closeModal("roomModal");me.room++;renderRooms();$("roomCount").textContent=rooms.length;xpAdd(20,"غرفة جديدة");return done("🚪","غرفتك جاهزة","ادعُ أصدقاءك وابدأوا الحوار.","غرفتك جاهزة")}
- try{const r=await api("create_room",{room_name:rn,description:ds,privacy:pv,display_name:dn});if(r.access_token)localStorage.setItem("aqx_room_key_"+r.room.id,r.access_token);closeModal("roomModal");$("roomName").value=$("roomDesc").value="";me.room++;await load();xpAdd(20,"غرفة جديدة");await enterRoom(r.room.id,r.access_token||"")}catch(e){toast(e.message)}}
-async function enterRoom(id,tok){const t=tok||localStorage.getItem("aqx_room_key_"+id)||"";if(demo){active={id,room_name:rooms.find(r=>r.id===id)?.room_name||"غرفة",privacy:"public",demo:1,msgs:active?.msgs||[]};return openChat(active,[])}
- try{const r=await api("messages",{room_id:id,access_token:t});active={...r.room,access_token:t};openChat(active,r.messages||[])}catch(e){toast("هذه الغرفة خاصة، افتح رابط الدعوة الصحيح")}}
+async function submitReview(){
+ const n=$("reviewName").value.trim(),b=$("reviewText").value.trim();
+ if(n.length<2||!b)return toast("اكتب اسمك ومراجعتك أولًا");
+ localStorage.setItem("aqx_community_display_name",n);
+ const btn=$("sendReview");btn.disabled=true;btn.textContent="جارٍ الفحص…";
+ try{
+  const r=await fetch(REVIEW_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({asset_id:CODE_ID,guest_id:guest(),title:n,review_body:b,rating:rate,avatar_id:selAv(),country_code:myCountry()})});
+  const j=await r.json();if(!r.ok)throw new Error(j.message||j.error||"تعذر الإرسال");
+  if(j.status==="approved"){closeModal("reviewModal");$("reviewText").value="";await load();done("🌟","مراجعتك الآن بين الجميع","شكرًا لك، رأيك يصنع فرقًا حقيقيًا ✨","وصلت مراجعتك، شكراً لك")}
+  else toast(j.message||"لم تجتز المراجعة قواعد النشر");
+ }catch(e){toast(e.message)}
+ finally{btn.disabled=false;btn.textContent="إرسال المراجعة"}
+}
+
+async function createRoom(){
+ const rn=$("roomName").value.trim(),ds=$("roomDesc").value.trim(),pv=$("roomType").value,dn=$("roomOwner").value.trim();
+ if(rn.length<3||dn.length<2)return toast("اكتب اسم الغرفة واسمك");
+ localStorage.setItem("aqx_community_display_name",dn);
+ try{
+  const r=await api("create_room",{room_name:rn,description:ds,privacy:pv,display_name:dn,avatar_id:selAv()});
+  if(r.access_token)localStorage.setItem("aqx_room_key_"+r.room.id,r.access_token);
+  closeModal("roomModal");$("roomName").value=$("roomDesc").value="";
+  await load();await enterRoom(r.room.id,r.access_token||"");
+ }catch(e){toast(e.message)}
+}
+
+async function enterRoom(id,tok){
+ const t=tok||localStorage.getItem("aqx_room_key_"+id)||"";
+ try{const r=await api("messages",{room_id:id,access_token:t});active={...r.room,access_token:t};openChat(active,r.messages||[])}
+ catch(e){toast("هذه الغرفة خاصة، افتح رابط الدعوة الصحيح")}
+}
+
 function openChat(rm,ms){$("gateName").textContent=rm.room_name;$("gateIco").textContent=rm.privacy==="public"?"🌍":"🗝️";$("gate").classList.add("open");snd("open");say("أهلاً بك في "+rm.room_name);setTimeout(()=>{$("gate").classList.remove("open");$("chatTitle").textContent=rm.room_name;$("chatSub").textContent=rm.privacy==="public"?"غرفة عامة":"غرفة خاصة";$("chatIco").textContent=rm.privacy==="public"?"🌍":"🗝️";renderMsgs(ms.length?ms:(rm.msgs||[]));openModal("chatModal")},1300)}
-function renderMsgs(ms){active.msgs=ms;const root=$("messagesList");root.innerHTML=ms.length?ms.map(m=>{const id=m.id||m.created_at,c=cm[id]||{l:0,d:0,v:0,r:[]},av=m.avatar_id||nameAv[m.display_name];return'<div class="msg"><div class="person"><div class="av">'+(avImg(av)||esc((m.display_name||"ز")[0]))+'</div><div><b>'+esc(m.display_name)+'</b><small>'+dl(m.created_at)+'</small></div></div><p>'+esc(m.message_body)+'</p><div class="acts"><button class="act '+(c.v==1?"sel":"")+'" onclick="mv(\''+id+'\',1)">👍 أعجبني '+c.l+'</button><button class="act '+(c.v==-1?"sel":"")+'" onclick="mv(\''+id+'\',-1)">👎 لم يعجبني '+c.d+'</button><button class="act" onclick="shareText(\''+esc(active.room_name).replace(/'/g,"")+'\',\'رسالة تستحق القراءة في غرفة النقاش 💬\',\'room='+esc(active.id)+'\')">↗ شارك</button><button class="act" onclick="mr(\''+id+'\')">↩ رد ('+c.r.length+')</button></div>'+c.r.map(x=>'<div class="rep"><b>'+esc(x.n)+'</b><div>'+esc(x.t)+'</div></div>').join("")+'<div id="mrb-'+id+'"></div></div>'}).join(""):'<div class="empty"><div style="font-size:36px">👋</div><b>ابدأ أنت الحوار</b>أول رسالة تفتح الباب للجميع.</div>';root.scrollTop=root.scrollHeight}
-function mv(id,v){const c=cm[id]=cm[id]||{l:0,d:0,v:0,r:[]};if(c.v==1)c.l--;if(c.v==-1)c.d--;c.v=c.v==v?0:v;if(c.v==1)c.l++;if(c.v==-1)c.d++;SV("aqx_cm",cm);snd("like");renderMsgs(active.msgs)}
+function renderMsgs(ms){
+ active.msgs=ms;const root=$("messagesList");
+ root.innerHTML=ms.length?ms.map(m=>'<div class="msg"><div class="person"><div class="av">'+(avImg(m.avatar_id)||esc((m.display_name||"ز")[0]))+'</div><div><b>'+esc(m.display_name)+'</b><small>'+dl(m.created_at)+'</small></div></div><p>'+esc(m.message_body)+'</p><div class="acts"><button class="act '+(m.my_vote==1?"sel":"")+'" onclick="mv(\''+m.id+'\',1)">👍 أعجبني '+Number(m.likes||0)+'</button><button class="act '+(m.my_vote==-1?"sel":"")+'" onclick="mv(\''+m.id+'\',-1)">👎 لم يعجبني '+Number(m.dislikes||0)+'</button><button class="act" onclick="shareText(\''+esc(active.room_name).replace(/'/g,"")+'\',\'رسالة تستحق القراءة في غرفة النقاش 💬\',\'room='+esc(active.id)+'\')">↗ شارك</button><button class="act" onclick="mr(\''+m.id+'\')">↩ رد ('+(m.replies||[]).length+')</button></div>'+(m.replies||[]).map(x=>'<div class="rep"><b>'+esc(x.display_name)+'</b><div>'+esc(x.reply_body)+'</div></div>').join("")+'<div id="mrb-'+m.id+'"></div></div>').join(""):'<div class="empty"><div style="font-size:36px">👋</div><b>ابدأ أنت الحوار</b>أول رسالة تفتح الباب للجميع.</div>';
+ root.scrollTop=root.scrollHeight;
+}
+
+async function sendMessage(){
+ if(!active)return;const n=$("messageName").value.trim(),b=$("messageText").value.trim();
+ if(n.length<2||!b)return toast("اكتب اسمك ورسالتك");
+ localStorage.setItem("aqx_community_display_name",n);
+ try{
+  await api("send_message",{room_id:active.id,access_token:active.access_token,display_name:n,message_body:b,avatar_id:selAv()});
+  const r=await api("messages",{room_id:active.id,access_token:active.access_token});
+  renderMsgs(r.messages||[]);$("messageText").value="";await refreshCommunityState();snd("ok");
+ }catch(e){toast(e.message)}
+}
+async function mv(id,v){
+ try{await api("message_vote",{message_id:id,access_token:active.access_token,vote:v,display_name:$("messageName").value||"زائر"});const r=await api("messages",{room_id:active.id,access_token:active.access_token});renderMsgs(r.messages||[]);snd("like")}
+ catch(e){toast(e.message)}
+}
 function mr(id){const b=$("mrb-"+id);if(b.innerHTML){b.innerHTML="";return}b.innerHTML='<div class="rform"><textarea id="mrt-'+id+'" rows="2" placeholder="اكتب ردك…"></textarea><button class="btn pri" onclick="mrs(\''+id+'\')">نشر الرد</button></div>'}
-function mrs(id){const t=$("mrt-"+id).value.trim(),n=$("messageName").value.trim()||localStorage.getItem("aqx_community_display_name")||"زائر";if(!t)return;const c=cm[id]=cm[id]||{l:0,d:0,v:0,r:[]};c.r.push({n,t});SV("aqx_cm",cm);me.rep++;renderMsgs(active.msgs);xpAdd(5,"رد في الغرفة")}
-async function sendMessage(){if(!active)return;const n=$("messageName").value.trim(),b=$("messageText").value.trim();if(n.length<2||!b)return toast("اكتب اسمك ورسالتك");localStorage.setItem("aqx_community_display_name",n);nameAv[n]=selAv();SV("aqx_nameav",nameAv);
- try{if(active.demo){active.msgs.push({id:"m"+Date.now(),display_name:n,message_body:b,created_at:Date.now(),avatar_id:selAv()});renderMsgs(active.msgs)}else{await api("send_message",{room_id:active.id,access_token:active.access_token,display_name:n,message_body:b,avatar_id:selAv()});const r=await api("messages",{room_id:active.id,access_token:active.access_token});renderMsgs(r.messages||[])}$("messageText").value="";me.msg++;snd("ok");xpAdd(5,"رسالة")}catch(e){toast(e.message)}}
+async function mrs(id){
+ const t=$("mrt-"+id).value.trim(),n=$("messageName").value.trim()||localStorage.getItem("aqx_community_display_name")||"زائر";
+ if(!t)return toast("اكتب ردك أولًا");
+ try{await api("message_reply",{message_id:id,access_token:active.access_token,display_name:n,reply_body:t,avatar_id:selAv()});const r=await api("messages",{room_id:active.id,access_token:active.access_token});renderMsgs(r.messages||[]);await refreshCommunityState()}
+ catch(e){toast(e.message)}
+}
+
 function shareCurrentRoom(){if(active)shareText(active.room_name,"تعال نتناقش في هذه الغرفة 💬","room="+encodeURIComponent(active.id)+(active.access_token?"&key="+encodeURIComponent(active.access_token):""))}
 /* ===== الأفكار والمهام والاستطلاع ===== */
-function renderIdeas(){$("ideaList").innerHTML=ideas.slice().sort((a,b)=>b.v-a.v).map(i=>'<div class="sug"><button class="vt '+(myV[i.id]?"on":"")+'" onclick="voteIdea('+i.id+')">▲<br>'+i.v+'</button><b style="font-size:14px">'+esc(i.t)+'</b></div>').join("")}
-function voteIdea(id){const i=ideas.find(x=>x.id===id);if(myV[id]){delete myV[id];i.v--}else{myV[id]=1;i.v++;snd("like");xpAdd(2,"تصويت")}SV("aqx_ideas",ideas);SV("aqx_idea_votes",myV);renderIdeas()}
-function addIdea(){const t=$("ideaIn").value.trim();if(t.length<5)return toast("اكتب فكرتك بوضوح");ideas.push({id:Date.now(),t,v:1});me.idea++;$("ideaIn").value="";SV("aqx_ideas",ideas);renderIdeas();xpAdd(10,"فكرة جديدة");done("💡","فكرتك دخلت بنك الأفكار","كل صوت يقرّبها من التنفيذ.","وصلت فكرتك، شكراً لك")}
+function renderIdeas(){
+ const rows=ideas||[];
+ $("ideaList").innerHTML=rows.length?rows.map(i=>'<div class="sug"><button class="vt '+(i.my_vote?"on":"")+'" onclick="voteIdea(\''+i.id+'\')">▲<br>'+Number(i.votes||0)+'</button><div><b style="font-size:14px">'+esc(i.idea_text)+'</b><div class="sub">'+esc(i.display_name||"زائر")+' · '+esc(i.status||"open")+'</div></div></div>').join(""):'<div class="empty">لا توجد أفكار بعد. كن أول من يقترح تطويرًا.</div>';
+}
+async function voteIdea(id){try{await api("idea_vote",{idea_id:id,display_name:localStorage.getItem("aqx_community_display_name")||"زائر"});await refreshCommunityState();snd("like")}catch(e){toast(e.message)}}
+async function addIdea(){
+ const t=$("ideaIn").value.trim();if(t.length<5)return toast("اكتب فكرتك بوضوح");
+ try{await api("idea_create",{idea_text:t,display_name:localStorage.getItem("aqx_community_display_name")||"زائر",avatar_id:selAv()});$("ideaIn").value="";await refreshCommunityState();done("💡","فكرتك دخلت بنك الأفكار","كل صوت يقرّبها من التنفيذ.","وصلت فكرتك، شكراً لك")}
+ catch(e){toast(e.message)}
+}
+
 function missions(){const M=[["✍️","اكتب مراجعتك",me.rev,1],["🚪","شارك في غرفة نقاش",me.msg,3],["💡","اقترح فكرة",me.idea,1],["💬","اترك 3 ردود",me.rep,3]];$("missions").innerHTML=M.map(m=>{const p=Math.min(100,m[2]/m[3]*100);return'<div class="ms '+(p>=100?"ok":"")+'"><i>'+(p>=100?"✅":m[0])+'</i><div style="flex:1"><b>'+m[1]+'</b><div class="pb"><em style="width:'+p+'%"></em></div></div><small>'+Math.min(m[2],m[3])+"/"+m[3]+'</small></div>'}).join("")}
-function addExp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.src=r.result;$("gal").prepend(im);xpAdd(15,"صورة تجربة");snd("ok")};r.readAsDataURL(f)}
+async function addExp(i){
+ const f=i.files[0];if(!f)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(f.type))return toast("اختر صورة JPG أو PNG أو WEBP");
+ if(f.size>4*1024*1024)return toast("حجم الصورة يجب ألا يتجاوز 4 ميجابايت");
+ const reader=new FileReader();
+ reader.onload=async()=>{try{const base64=String(reader.result).split(",")[1];
+  await api("experience_create",{display_name:localStorage.getItem("aqx_community_display_name")||"زائر",avatar_id:selAv(),caption:"",mime_type:f.type,image_base64:base64});
+  await refreshCommunityState();toast("تم نشر تجربتك في المجتمع");snd("ok");
+ }catch(e){toast(e.message)}finally{i.value=""}};
+ reader.readAsDataURL(f);
+}
+
 const POLL={q:"ما الإضافة التي تتمنى رؤيتها بعد؟",o:["ألوان إضافية","أصوات تفاعلية","حركة ناعمة","وضع ليلي"],v:[22,17,31,9]};
-function renderPoll(){const t=POLL.v.reduce((a,b)=>a+b,0);$("poll").innerHTML='<h3 style="font-size:17px">📊 استطلاع اليوم</h3><div class="sub">'+POLL.q+'</div>'+POLL.o.map((o,i)=>'<button onclick="votePoll('+i+')"><i style="width:'+(me.poll!==""?POLL.v[i]/t*100:0)+'%"></i><span><b>'+(me.poll===String(i)?"✓ ":"")+o+'</b><em style="font-style:normal">'+(me.poll!==""?Math.round(POLL.v[i]/t*100)+"%":"")+'</em></span></button>').join("")}
-function votePoll(i){if(me.poll!=="")return toast("صوّتّ بالفعل، شكرًا لك");POLL.v[i]++;me.poll=String(i);SV("aqx_me",me);renderPoll();snd("like");xpAdd(5,"استطلاع")}
+function renderPoll(){
+ const p=communityState.poll,root=$("poll");
+ if(!p){root.innerHTML='<h3 style="font-size:17px">📊 استطلاع المجتمع</h3><div class="sub">لا يوجد استطلاع نشط حاليًا.</div>';return}
+ const opts=Array.isArray(p.options)?p.options:[],counts=p.counts||[],total=counts.reduce((a,b)=>a+Number(b||0),0);
+ root.innerHTML='<h3 style="font-size:17px">📊 استطلاع اليوم</h3><div class="sub">'+esc(p.question)+'</div>'+opts.map((o,i)=>'<button '+(p.my_vote!==null?'disabled':'')+' onclick="votePoll('+i+')"><i style="width:'+(p.my_vote!==null?(Number(counts[i]||0)/(total||1)*100):0)+'%"></i><span><b>'+(p.my_vote===i?"✓ ":"")+esc(o)+'</b><em style="font-style:normal">'+(p.my_vote!==null?Math.round(Number(counts[i]||0)/(total||1)*100)+"%":"")+'</em></span></button>').join("");
+}
+async function votePoll(i){
+ const p=communityState.poll;if(!p||p.my_vote!==null)return toast("لقد شاركت بالفعل في هذا الاستطلاع");
+ try{await api("poll_vote",{poll_id:p.id,option_index:i,display_name:localStorage.getItem("aqx_community_display_name")||"زائر"});await refreshCommunityState();snd("like")}catch(e){toast(e.message)}
+}
+
 /* ===== الإشعارات ===== */
 function notes(){const n=[];if(me.giftDay!==new Date().toDateString())n.push(["🎁","هديتك اليومية جاهزة","افتحها الآن واجمع نقاطًا مفاجئة",1]);if(me.streak)n.push(["🔥","سلسلتك "+me.streak+" يوم","لا تقطعها، عُد غدًا",0]);const r=(data?.reviews||[])[0];if(r)n.push(["💬","مراجعة جديدة من "+(r.title||"زائر"),r.rating+" من 5 — "+(r.review_body||"").slice(0,60),0]);const rp=(data?.reviews||[]).flatMap(x=>x.replies||[])[0];if(rp)n.push(["💌","رد جديد من "+(rp.display_name||"زائر"),(rp.reply_body||"").slice(0,60),0]);if(rooms[0])n.push(["🚪","غرفة نشطة: "+rooms[0].room_name,"انضم الآن للنقاش",0]);n.push(["🏅","لوحة المتألقين تتحدث","اجمع النقاط لتظهر اسمك",0]);return n}
 const readKey="aqx_notes_read";function nCount(){const n=notes().length-LS(readKey,0);$("nb").textContent=Math.max(0,n);$("nb").style.display=n>0?"grid":"none"}
@@ -315,7 +431,7 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 function forcedAd(){if(sessionStorage.getItem("aqx_ad1"))return;sessionStorage.setItem("aqx_ad1","1");$("adForced").classList.add("open");requestAnimationFrame(()=>requestAnimationFrame(()=>$("adBar").style.width="100%"));setTimeout(()=>{$("adX").disabled=false;$("adX").style.opacity=1;$("adHint").textContent="يمكنك الإغلاق الآن، شكرًا لدعمك 💜"},6000)}
 setTimeout(forcedAd,25000);setTimeout(()=>$("strip").classList.add("on"),9000);
 /* ===== تشغيل ===== */
-document.addEventListener("DOMContentLoaded",async()=>{$("snd").textContent=sound?"🔊":"🔇";const n=localStorage.getItem("aqx_community_display_name")||"";["reviewAvatarPicker","roomAvatarPicker","chatAvatarPicker"].forEach(avPicker);stars();["reviewName","roomOwner","messageName"].forEach(i=>$(i).value=n);const c=myCountry();if(c)$("ctry").textContent="سيظهر بلدك على مراجعتك: "+flag(c)+" "+cname(c);renderIdeas();renderPoll();daily();await load();paintMe();
+document.addEventListener("DOMContentLoaded",async()=>{$("snd").textContent=sound?"🔊":"🔇";const n=localStorage.getItem("aqx_community_display_name")||"";["reviewAvatarPicker","roomAvatarPicker","chatAvatarPicker"].forEach(avPicker);stars();["reviewName","roomOwner","messageName"].forEach(i=>$(i).value=n);const c=myCountry();if(c)$("ctry").textContent="سيظهر بلدك على مراجعتك: "+flag(c)+" "+cname(c);await daily();await load();paintMe();
  document.addEventListener("click",()=>{if(!window.__hello){window.__hello=1;say("أهلاً بك في مجتمع القرماني")}},{once:true});
  if(location.hash.startsWith("#room=")){const p=new URLSearchParams(location.hash.slice(1));if(p.get("room"))enterRoom(p.get("room"),p.get("key")||"")}});
 </script>
