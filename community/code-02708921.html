@@ -95,7 +95,7 @@ input,textarea,select{width:100%;border:1px solid #e3d8f0;border-radius:14px;pad
 .toast{position:fixed;top:82px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:200;background:#fff;border:1px solid #e3d9ff;padding:12px 20px;border-radius:18px;box-shadow:var(--sh);opacity:0;transition:.4s;pointer-events:none;font-size:13px;max-width:92%}.toast.show{opacity:1;transform:translateX(-50%)}
 .cf{position:fixed;top:-30px;z-index:300;font-size:22px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 .foot{text-align:center;color:var(--mut);font-size:12px;padding:26px 0 90px;border-top:1px solid var(--line)}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}.tabbar{grid-template-columns:repeat(5,minmax(96px,1fr));overflow:auto}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}.tabbar{grid-template-columns:repeat(6,minmax(96px,1fr));overflow:auto}}
 @media(max-width:620px){.rgrid,.rooms{grid-template-columns:1fr}.rc,.rc:nth-child(n){grid-column:auto}.hero{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -285,7 +285,7 @@ function renderRedemption(){
 }
 async function generateRedemption(){
  const email=$("redeemEmail").value.trim().toLowerCase(),btn=$("redeemGenerate");
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return toast("اكتب بريدًا إلكترونيًا صحيحًا");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast("اكتب بريدًا إلكترونيًا صحيحًا");
  btn.disabled=true;btn.textContent="جارٍ إصدار الكود…";
  try{
   const r=await api("redemption_create",{email});
