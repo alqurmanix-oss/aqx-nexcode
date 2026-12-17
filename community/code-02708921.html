@@ -286,8 +286,20 @@ const fl=c=>c?'<small>'+flag(c)+" "+esc(cname(c))+'</small>':"";
 function stars(){$("reviewStarPicker").innerHTML=[1,2,3,4,5].map(n=>'<button type="button" class="'+(n<=rate?"on":"")+'" onclick="setRate('+n+')" aria-label="'+n+'">★</button>').join("");$("reviewStarHelp").textContent=rate+" من 5 — "+["","ضعيف","يحتاج تحسينًا","جيد","جيد جدًا","ممتاز"][rate]}
 function setRate(n){rate=n;snd("like");stars()}
 /* ===== الاتصال ===== */
-async function api(action,p={}){const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action,guest_id:guest(),...p})});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"تعذر الاتصال بالمجتمع");return d}
 function guest(){let g=localStorage.getItem("aqx_nexcode_community_guest");if(!g){g=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();localStorage.setItem("aqx_nexcode_community_guest",g)}return g}
+function newGuestToken(){const b=crypto.getRandomValues(new Uint8Array(32));return btoa(String.fromCharCode(...b)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"")}
+async function guestIdentity(){
+ const guestId=guest();let token=localStorage.getItem("aqx_nexcode_community_guest_token");
+ if(!token){token=newGuestToken();localStorage.setItem("aqx_nexcode_community_guest_token",token)}
+ if(localStorage.getItem("aqx_nexcode_community_guest_registered")!=="1"){
+  const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action:"guest_bootstrap",guest_id:guestId,guest_token:token})});
+  let d={};try{d=await r.json()}catch{}
+  if(!r.ok)throw new Error(d.error||"تعذر تأمين هوية الزائر");
+  localStorage.setItem("aqx_nexcode_community_guest_registered","1");
+ }
+ return {guest_id:guestId,guest_token:token};
+}
+async function api(action,p={}){const identity=await guestIdentity();const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action,...identity,...p})});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"تعذر الاتصال بالمجتمع");return d}
 async function load(){
  const [o,r,s]=await Promise.allSettled([api("overview"),api("rooms"),api("community_state")]);
  data=o.status==="fulfilled"?o.value:{metrics:{},reviews:[]};
@@ -344,7 +356,8 @@ async function submitReview(){
  localStorage.setItem("aqx_community_display_name",n);
  const btn=$("sendReview");btn.disabled=true;btn.textContent="جارٍ الفحص…";
  try{
-  const r=await fetch(REVIEW_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({asset_id:CODE_ID,guest_id:guest(),title:n,review_body:b,rating:rate,avatar_id:selAv(),country_code:myCountry()})});
+  const identity=await guestIdentity();
+  const r=await fetch(REVIEW_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({asset_id:CODE_ID,...identity,title:n,review_body:b,rating:rate,avatar_id:selAv(),country_code:myCountry()})});
   const j=await r.json();if(!r.ok)throw new Error(j.message||j.error||"تعذر الإرسال");
   if(j.status==="approved"){closeModal("reviewModal");$("reviewText").value="";await load();done("🌟","مراجعتك الآن بين الجميع","شكرًا لك، رأيك يصنع فرقًا حقيقيًا ✨","وصلت مراجعتك، شكراً لك")}
   else toast(j.message||"لم تجتز المراجعة قواعد النشر");
