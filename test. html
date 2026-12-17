@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(function(){
+var RM=new URLSearchParams(location.search).get('render')==='1';
+document.documentElement.className=RM?'rm':'js';
+if(RM){var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m)}
+else{
+  var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+  s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379';
+  document.head.appendChild(s);
+}
+})();
+</script>
+<title>مولّد صندوق تحميل للمواقع – أنشئ كود تضمين احترافي في دقيقة | AQX NEXCODE</title>
+<meta name="description" content="أداة مجانية لإنشاء صندوق تحميل متحرك لموقعك: اكتب الرابط والاسم والوصف واختر اللون، شاهد المعاينة مباشرة، ثم انسخ كود التضمين وضعه في بلوجر أو ووردبريس أو أي موقع.">
+<meta name="keywords" content="مولد كود تضمين, صندوق تحميل, زر تحميل متحرك, كود iframe, أكواد بلوجر, ودجت بلوجر, أداة تصميم زر تحميل, كود تضمين ووردبريس, AQX NEXCODE">
+<meta name="author" content="AQX NEXCODE">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#0f6b57">
+<meta name="msapplication-TileColor" content="#0f6b57">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-adsense-account" content="ca-pub-2824609624742379">
+<link rel="canonical" href="https://alqurmanix-oss.github.io/aqx-nexcode/site-embed-builder.html">
+<link rel="alternate" hreflang="ar" href="https://alqurmanix-oss.github.io/aqx-nexcode/site-embed-builder.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6b57'/%3E%3Cpath d='M14 52V30a18 18 0 0 1 36 0v22z' fill='none' stroke='%23e9cf8e' stroke-width='3'/%3E%3Cpath d='M32 22v18m-7-7 7 7 7-7' fill='none' stroke='%23e9cf8e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f6b57'/%3E%3Cpath d='M14 52V30a18 18 0 0 1 36 0v22z' fill='none' stroke='%23e9cf8e' stroke-width='3'/%3E%3Cpath d='M32 22v18m-7-7 7 7 7-7' fill='none' stroke='%23e9cf8e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="AQX NEXCODE">
+<meta property="og:title" content="مولّد صندوق تحميل للمواقع – كود تضمين جاهز في دقيقة">
+<meta property="og:description" content="خصّص الرابط والاسم والوصف واللون، شاهد المعاينة، وانسخ كود التضمين لموقعك.">
+<meta property="og:url" content="https://alqurmanix-oss.github.io/aqx-nexcode/site-embed-builder.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد صندوق تحميل للمواقع – AQX NEXCODE">
+<meta name="twitter:description" content="أنشئ كود تضمين لصندوق تحميل متحرك وضعه في موقعك خلال دقيقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://thqsmhdmqnqjcessjokz.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"WebApplication","name":"مولّد صندوق التحميل – AQX NEXCODE","description":"أداة مجانية لإنشاء كود تضمين لصندوق تحميل متحرك ومتجاوب، مناسب لبلوجر ووردبريس والمواقع المخصصة.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ar","url":"https://alqurmanix-oss.github.io/aqx-nexcode/site-embed-builder.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"AQX NEXCODE"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"كيف أضع الصندوق في موقعي؟","acceptedAnswer":{"@type":"Answer","text":"اضغط إنشاء الرابط وكود التضمين، انسخ كود التضمين، ثم الصقه في ودجت HTML أو قبل إغلاق وسم body في قالبك."}},
+{"@type":"Question","name":"هل يعمل على بلوجر ووردبريس؟","acceptedAnswer":{"@type":"Answer","text":"نعم. يعمل في بلوجر عبر أداة HTML/JavaScript، وفي ووردبريس عبر كتلة HTML مخصص، وفي أي موقع يقبل كود HTML."}},
+{"@type":"Question","name":"هل يتحدث الصندوق تلقائياً؟","acceptedAnswer":{"@type":"Answer","text":"نعم، الكود الناتج يجلب آخر نسخة منشورة عند فتحه، فلا تحتاج لإعادة اللصق عند التحديث."}},
+{"@type":"Question","name":"هل يمكنني تغيير الرابط والألوان لاحقاً؟","acceptedAnswer":{"@type":"Answer","text":"نعم. عدّل الإعدادات هنا وأنشئ كوداً جديداً، ثم استبدل به الكود القديم في موقعك."}},
+{"@type":"Question","name":"هل الأداة مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، الأداة مجانية بالكامل."}}]}</script>
+<style>
+:root{--cream:#f6efe2;--ivory:#fffaf0;--ink:#14312b;--em:#0f6b57;--deep:#0a4a3d;--gold:#b88a2e;--gold2:#e9cf8e;--terra:#c2562f;--sage:#e3eee6;--mut:#5d6f68;--line:#e2d6bb}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html.locked,html.locked body{overflow:hidden}
+body{font-family:Tajawal,Tahoma,sans-serif;color:var(--ink);line-height:1.85;overflow-x:hidden;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23b88a2e' stroke-opacity='.17'%3E%3Cpath d='M40 4L76 40L40 76L4 40Z'/%3E%3Cpath d='M40 22L58 40L40 58L22 40Z'/%3E%3C/g%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 88% 0,rgba(233,207,142,.5),transparent 45%),radial-gradient(circle at 0 100%,rgba(15,107,87,.13),transparent 50%)}
+body.render-mode{background:transparent!important;min-height:0;overflow:hidden}
+body.render-mode::before{display:none}
+.render-error{font:14px Tahoma,Arial,sans-serif;color:#6d261d;padding:18px;background:#fff4ef;border:1px solid #e7b7a8;border-radius:12px;margin:12px}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+button,input,textarea{font-family:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+@keyframes flow{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 0 1.5px var(--gold2),0 12px 22px -12px var(--deep)}50%{box-shadow:inset 0 0 0 2px #fff3c8,0 0 26px 3px rgba(184,138,46,.5),0 12px 22px -12px var(--deep)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tumble{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-34px) rotate(-200deg)}100%{transform:translateY(0) rotate(-360deg)}}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1)}
+html.js .rv{opacity:0;transform:translateY(26px)}
+html.js .rv.in{opacity:1;transform:none}
+.gtxt{background:linear-gradient(90deg,#b88a2e,#0f6b57,#c2562f,#b88a2e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+.top{position:sticky;top:0;z-index:800;display:flex;align-items:center;gap:14px;padding:9px 18px;background:rgba(255,250,240,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Reem Kufi",serif;color:var(--deep)}
+.brand svg{width:38px;height:38px;flex:none}
+.nav{flex:1;display:flex;justify-content:center;gap:4px}
+.nav a{padding:6px 14px;border-radius:20px;font-weight:800;font-size:15px;text-decoration:none;color:var(--mut);transition:background .2s,color .2s}
+.nav a:hover{background:var(--sage);color:var(--deep)}
+.acts{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.snd,.back{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--deep);font-weight:800;font-size:14px;cursor:pointer;transition:background .2s,transform .2s}
+.snd{width:42px;font-size:18px}
+.back{display:none;padding:0 16px;max-width:52vw}
+.back.show{display:inline-flex}
+.back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back svg{width:17px;height:17px;flex:none}
+.snd:hover,.back:hover{background:var(--sage);transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:14px;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}
+.btn svg{width:21px;height:21px;flex:none;position:relative}
+.btn span{position:relative}
+.btn.sm{min-height:46px;padding:0 20px;font-size:15px}
+.b-em{color:#fff3c8;background:linear-gradient(135deg,var(--em),var(--deep));animation:glow 2.6s ease-in-out infinite}
+.b-em::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,244,200,.5),transparent);animation:sweep 3.2s ease-in-out infinite}
+.b-ind{color:var(--deep);background:var(--ivory);border:1.5px solid var(--gold)}
+.b-ind:hover{background:#fff3d2}
+.b-gold{color:#3d2b05;background:linear-gradient(135deg,#f6e3a8,#d9aa4a);box-shadow:0 12px 22px -12px #a67a1f}
+.hero{max-width:1120px;margin:0 auto;padding:56px 18px 24px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--terra)}
+.eyebrow::before{content:"";width:36px;height:2px;background:var(--gold)}
+.hero h1{font:700 clamp(34px,5.6vw,60px)/1.3 "Reem Kufi",serif;margin:14px 0 16px}
+.hero p{max-width:560px;font-size:clamp(16px,2.2vw,18.5px);color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;font-weight:800;font-size:14px;color:var(--deep)}
+.checks li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-end:7px;border-radius:50%;background:var(--em);color:#fff;font-size:12px}
+.vis{position:relative;display:grid;place-items:center;min-height:430px}
+.orb{position:absolute;border-radius:50%;border:1.5px dashed rgba(184,138,46,.6);animation:spin 40s linear infinite}
+.orb.a{width:min(430px,98%);aspect-ratio:1}
+.orb.b{width:min(340px,78%);aspect-ratio:1;animation-direction:reverse;animation-duration:28s;border-color:rgba(15,107,87,.4)}
+.arch{position:relative;width:min(300px,78%);padding:5px;border-radius:150px 150px 26px 26px;background:linear-gradient(135deg,#b88a2e,#f6e3a8,#0f6b57,#e9cf8e,#b88a2e);background-size:300% 300%;animation:flow 9s linear infinite,bob 5s ease-in-out infinite;box-shadow:0 40px 60px -30px rgba(10,74,61,.55)}
+.arch-in{padding:48px 22px 24px;text-align:center;border-radius:145px 145px 21px 21px;background:radial-gradient(circle at 50% 0,#d9efe4,transparent 60%),var(--ivory)}
+.seal{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--deep));box-shadow:0 0 0 4px var(--gold2),0 12px 20px -8px var(--deep)}
+.seal svg{width:34px;height:34px}
+.arch h3{font:700 22px/1.5 "Reem Kufi",serif;color:var(--deep)}
+.arch small{display:block;margin:2px 0 16px;color:var(--mut);font-size:13px}
+.fake{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-weight:800;color:#fff3c8;background:linear-gradient(135deg,var(--em),var(--deep));box-shadow:inset 0 0 0 1px var(--gold2)}
+.fake.s{margin-top:8px;height:40px;color:var(--deep);background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.band{max-width:1120px;margin:20px auto 0;padding:0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ivory);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 40px -30px rgba(10,74,61,.5)}
+.st{padding:22px 10px;text-align:center}
+.st+.st{border-inline-start:1px solid var(--line)}
+.st b{display:block;font:700 clamp(28px,5vw,42px)/1.2 "Reem Kufi",serif;color:var(--em)}
+.st span{font-size:14px;font-weight:800;color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.ab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 6px;border:0;border-radius:16px;cursor:pointer;color:#fff;font-size:14px;font-weight:800;transition:transform .2s,filter .2s}
+.ab:hover{transform:translateY(-3px);filter:brightness(1.07)}.ab:active{transform:scale(.95)}
+.ab svg{width:21px;height:21px;flex:none}
+.ab.like{background:linear-gradient(135deg,#1c8a70,#0f6b57)}
+.ab.dis{background:linear-gradient(135deg,#d9714b,#c2562f)}
+.ab.shr{background:linear-gradient(135deg,#3f86b5,#2c668f)}
+.ab.rt{background:linear-gradient(135deg,#d2a23f,#b88a2e)}
+.ab.on{outline:3px solid var(--gold2);outline-offset:2px}
+.sec{max-width:1120px;margin:0 auto;padding:54px 18px 8px}
+.sh{margin-bottom:26px}
+.sh h2{font:700 clamp(26px,4vw,38px)/1.4 "Reem Kufi",serif;margin-top:6px}
+.sh p{max-width:600px;color:var(--mut)}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel{background:var(--ivory);border:1.5px solid var(--gold2);border-radius:24px;padding:22px;box-shadow:0 34px 50px -34px rgba(10,74,61,.6)}
+.panel h3{font:700 21px "Reem Kufi",serif;color:var(--deep);margin-bottom:16px}
+.field{margin:0 0 15px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:7px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px 14px;font:inherit;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,138,46,.18)}
+.field textarea{min-height:86px;resize:vertical;line-height:1.7}
+.field input[type=url]{direction:ltr;text-align:left}
+.colorrow{display:flex;align-items:center;gap:12px}
+.colorrow input[type=color]{width:58px;height:46px;padding:4px;cursor:pointer}
+.colorrow span{font-size:12px;color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.status{font-size:13px;font-weight:700;color:var(--mut);line-height:1.8;margin-top:12px;min-height:22px}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#e57d5f}.dots i:nth-child(2){background:#e9c25b}.dots i:nth-child(3){background:#5cb88f}
+.previewlabel{display:flex;justify-content:space-between;gap:10px;flex:1;color:var(--mut);font-size:12px;font-weight:800}
+.previewbox{height:480px;position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#edf4ee,#dce8df)}
+.previewbox iframe{border:0;width:100%;height:100%;background:transparent}
+.output{margin-top:18px}
+.output label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin:12px 0 7px}
+.output textarea{width:100%;min-height:88px;direction:ltr;text-align:left;white-space:pre;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fbf5e6;color:var(--deep);padding:12px;font:12px/1.6 Consolas,Menlo,monospace}
+.ad{max-width:860px;margin:0 auto;padding:12px;border-radius:22px;background:rgba(255,250,240,.8);border:1px dashed rgba(184,138,46,.6);text-align:center}
+.ad small{display:block;margin-bottom:8px;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--gold)}
+.ad .slot{min-height:90px;overflow:hidden;border-radius:12px}
+.ad2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ad2 .ad{max-width:none;width:100%}
+.adv{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:28px 30px;border-radius:26px;border:1.5px solid var(--gold);background:radial-gradient(circle at 0 0,#fff0c4,transparent 55%),var(--ivory);box-shadow:0 30px 44px -34px rgba(184,138,46,.8)}
+.adv h3{font:700 clamp(24px,4vw,34px)/1.4 "Reem Kufi",serif}
+.adv p{color:var(--mut);max-width:520px}
+.adv .btn{flex:none}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bc{grid-column:span 2;padding:24px 22px;border-radius:24px;background:var(--ivory);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.bc:hover{transform:translateY(-5px);box-shadow:0 28px 40px -28px rgba(10,74,61,.55)}
+.bc.w4{grid-column:span 4}.bc.w3{grid-column:span 3}
+.bc.hi{color:#fff;background:linear-gradient(135deg,var(--em),var(--deep))}
+.bc.hi p{color:#d8efe6}
+.nb{display:inline-block;margin-bottom:10px;font:700 34px/1 "Reem Kufi",serif;color:var(--gold)}
+.bc.hi .nb{color:var(--gold2)}
+.bc h3{font:700 21px/1.5 "Reem Kufi",serif;margin-bottom:4px}
+.bc p{font-size:15px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:22px 20px 24px;border-radius:24px;background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--gold)}
+.step .big{font:700 70px/1 "Reem Kufi",serif;color:transparent;-webkit-text-stroke:1.5px var(--gold);margin-bottom:6px}
+.step h3{font:700 20px "Reem Kufi",serif}
+.step p{font-size:14.5px;color:var(--mut)}
+.rvw{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.sum{padding:24px 20px;text-align:center;border-radius:24px;background:linear-gradient(160deg,var(--ivory),var(--sage));border:1px solid var(--line)}
+.sum .avg{font:700 64px/1 "Reem Kufi",serif;color:var(--em)}
+.sum .stl{color:#e0a100;letter-spacing:3px;font-size:20px;margin:6px 0 2px}
+.sum p{font-size:14px;color:var(--mut);margin-bottom:14px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.rev{display:flex;gap:12px;padding:16px;border-radius:20px;background:var(--ivory);border:1px solid var(--line)}
+.pic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font:700 20px "Reem Kufi",serif}
+.rev .nm{font-weight:800;color:var(--deep)}
+.rev .sr{color:#e0a100;direction:ltr;text-align:right;letter-spacing:1px;font-size:14px}
+.rev p{font-size:14.5px;color:var(--mut);word-break:break-word}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:24px;border:1px dashed var(--line);border-radius:20px}
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.faq details{border-radius:18px;background:var(--ivory);border:1px solid var(--line);padding:4px 18px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:800;color:var(--deep);display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 16px;color:var(--mut)}
+.up{position:fixed;z-index:900;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;color:var(--gold2);background:linear-gradient(135deg,var(--em),var(--deep));box-shadow:inset 0 0 0 1.5px var(--gold2),0 14px 24px -10px var(--deep);opacity:0;transform:translateY(24px) scale(.7);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.up.show{opacity:1;transform:none;pointer-events:auto}
+.up.show:hover{transform:translateY(-4px)}
+.up.go{animation:tumble .95s cubic-bezier(.3,1.1,.5,1)}
+.up svg{width:26px;height:26px}
+.toast{position:fixed;z-index:3000;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:40px;font-weight:800;color:var(--deep);background:var(--ivory);box-shadow:0 20px 50px -16px rgba(10,74,61,.6),0 0 0 2px var(--gold2);transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.2,1.5,.4,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--em);color:#fff;font-style:normal}
+.cf{position:fixed;z-index:3100;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:cf .9s ease-out forwards}
+.modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px;background:rgba(246,239,226,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.modal.show{opacity:1;visibility:visible}
+.win{position:relative;width:min(430px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:28px 22px 22px;border-radius:26px;text-align:center;background:var(--ivory);border:2px solid var(--gold);box-shadow:0 40px 80px -30px rgba(10,74,61,.6);transform:translateY(40px) scale(.94);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.modal.show .win{transform:none}
+.win h3{font:700 23px/1.5 "Reem Kufi",serif;color:var(--deep)}
+.x{position:absolute;top:12px;left:12px;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:var(--terra)}
+.stars{display:flex;justify-content:center;gap:4px;direction:ltr;margin:10px 0}
+.s5{border:0;background:none;cursor:pointer;font-size:42px;line-height:1;color:#dcd3bd;transition:transform .2s,color .2s}
+.s5.on{color:#e0a100;text-shadow:0 0 12px rgba(224,161,0,.6)}
+.s5:hover{transform:scale(1.25) rotate(-8deg)}
+.lab{display:block;margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--mut);text-align:right}
+.fld{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink);direction:rtl}
+textarea.fld{min-height:90px;resize:vertical}
+.fld:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(184,138,46,.18)}
+.note{min-height:22px;margin-top:8px;font-size:13px;font-weight:700;color:#d63b3b;text-align:center}
+.send{width:100%;margin-top:14px;min-height:52px;border:0;border-radius:14px;cursor:pointer;font-size:17px;font-weight:800;color:#fff3c8;background:linear-gradient(135deg,var(--em),var(--deep))}
+.gate{display:none;position:fixed;inset:0;z-index:2147483000;place-items:center;padding:18px;overflow:auto;background:radial-gradient(circle at 85% 0,rgba(233,207,142,.6),transparent 50%),var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23b88a2e' stroke-opacity='.17'%3E%3Cpath d='M40 4L76 40L40 76L4 40Z'/%3E%3Cpath d='M40 22L58 40L40 58L22 40Z'/%3E%3C/g%3E%3C/svg%3E");transition:opacity .7s,visibility .7s}
+html.js .gate{display:grid}
+.gate.done{opacity:0;visibility:hidden;pointer-events:none}
+.gate-in{width:min(560px,100%);text-align:center}
+.gate h2{font:700 clamp(24px,5vw,34px)/1.4 "Reem Kufi",serif;margin-bottom:2px}
+.gate p{color:var(--mut);margin-bottom:16px}
+.meter{height:10px;margin-top:20px;border-radius:10px;background:#e6dcc3;overflow:hidden}
+.meter i{display:block;height:100%;transform-origin:right;transform:scaleX(0);border-radius:10px;background:linear-gradient(90deg,#b88a2e,#f6e3a8,#0f6b57,#b88a2e);background-size:300% 100%;animation:flow 3s linear infinite}
+.portal{position:fixed;inset:0;z-index:2147483500;background:radial-gradient(circle,#fffaf0,#e9cf8e 85%);opacity:0;transition:opacity .35s}
+.portal.on{opacity:1}
+.portal canvas{position:absolute;inset:0;width:100%;height:100%}
+.ptx{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:700 22px "Reem Kufi",serif;color:var(--deep)}
+.portal button{position:absolute;top:16px;left:16px;padding:8px 18px;border:1px solid rgba(10,74,61,.35);border-radius:30px;background:rgba(255,255,255,.85);color:var(--deep);font-weight:800;cursor:pointer}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:36px}.vis{min-height:380px}
+ .tool,.rvw{grid-template-columns:1fr}.nav{display:none}
+ .bento{grid-template-columns:1fr}.bc,.bc.w4,.bc.w3{grid-column:auto}
+ .steps{grid-template-columns:1fr 1fr}.ad2{grid-template-columns:1fr}
+ .adv{flex-direction:column;align-items:flex-start}.adv .btn{width:100%}
+ .row{grid-template-columns:1fr 1fr}.previewbox{height:430px}
+}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.st:nth-child(3){border-inline-start:0}.st:nth-child(n+3){border-top:1px solid var(--line)}.brand span{font-size:17px}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="builder">
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<div class="gate" id="gate" role="dialog" aria-label="إعلان">
+  <div class="gate-in">
+    <h2 class="gtxt">لحظات ونفتح الصفحة</h2>
+    <p>شكراً لانتظارك، المحتوى يُجهَّز الآن</p>
+    <div class="ad"><small>إعلان</small>
+      <ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-2824609624742379" data-ad-slot="4706671690"></ins>
+    </div>
+    <div class="meter" role="progressbar" aria-label="تقدم التحميل"><i id="gateBar"></i></div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="AQX NEXCODE">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f6b57"/><path d="M14 52V30a18 18 0 0 1 36 0v22z" fill="none" stroke="#e9cf8e" stroke-width="3"/><path d="M32 22v18m-7-7 7 7 7-7" fill="none" stroke="#e9cf8e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>AQX NEXCODE</span>
+  </a>
+  <nav class="nav" aria-label="التنقل">
+    <a href="#tool">المولّد</a><a href="#features">المزايا</a><a href="#steps">الخطوات</a><a href="#reviews">الآراء</a><a href="#faq">الأسئلة</a>
+  </nav>
+  <div class="acts">
+    <button class="back" id="back" type="button" aria-label="العودة للصفحة السابقة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span id="backTxt">رجوع</span>
+    </button>
+    <button class="snd" id="snd" type="button" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">🔊</button>
+  </div>
+</header>
+
+<button class="up" id="up" type="button" aria-label="الصعود لأعلى الصفحة">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="eyebrow rv">مولّد التضمين</span>
+    <h1 class="rv">أنشئ صندوق تحميل<br><span class="gtxt">لموقعك في دقيقة</span></h1>
+    <p class="rv">اكتب الرابط والاسم والوصف، اختر لونك، وشاهد المعاينة مباشرة. ثم انسخ كود التضمين وضعه في بلوجر أو ووردبريس أو أي موقع.</p>
+    <div class="cta rv">
+      <a class="btn b-em" href="#tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>ابدأ الآن</span></a>
+      <a class="btn b-ind" href="https://aqx-nexcode.blogspot.com/p/blog-page.html?m=1" id="demoLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-25 12 12)"/></svg><span>مثال حي</span></a>
+    </div>
+    <ul class="checks rv"><li>معاينة فورية</li><li>متجاوب مع كل الشاشات</li><li>مجاني بالكامل</li></ul>
+  </div>
+  <div class="vis rv" aria-hidden="true">
+    <div class="orb a"></div><div class="orb b"></div>
+    <div class="arch"><div class="arch-in">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fbeab0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M5 21h14"/></svg></div>
+      <h3>قالبك جاهز للتحميل</h3><small>نص تجريبي يمكن تغييره</small>
+      <div class="fake">تحميل القالب</div><div class="fake s">معاينة</div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" aria-label="إحصائيات">
+  <div class="stats rv">
+    <div class="st"><b data-n="copy">0</b><span>مرة نسخ</span></div>
+    <div class="st"><b data-n="like">0</b><span>إعجاب</span></div>
+    <div class="st"><b data-n="avg" data-d="1">0.0</b><span>متوسط التقييم</span></div>
+    <div class="st"><b data-n="cnt">0</b><span>مراجعة</span></div>
+  </div>
+  <div class="row rv">
+    <button type="button" class="ab like" id="bLike" aria-label="أعجبني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.4l-1.3 6.5A2 2 0 0 1 17.7 19H7"/></svg>أعجبني <b data-n="like">0</b></button>
+    <button type="button" class="ab dis" id="bDis" aria-label="لم يعجبني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleY(-1)"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.4l-1.3 6.5A2 2 0 0 1 17.7 19H7"/></svg>لم يعجبني <b data-n="dislike">0</b></button>
+    <button type="button" class="ab shr" id="bShr" aria-label="مشاركة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button>
+    <button type="button" class="ab rt" id="bRate" aria-label="التقييمات والمراجعات"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>التقييمات <b data-n="avg" data-d="1">0.0</b></button>
+  </div>
+</section>
+
+<section class="sec" id="tool">
+  <div class="sh rv"><span class="eyebrow">المولّد</span><h2>خصّص صندوقك وأنشئ التضمين</h2><p>عدّل الإعدادات وشاهد النتيجة فوراً، ثم انسخ الرابط أو كود التضمين.</p></div>
+  <div class="tool rv">
+    <section class="panel">
+      <h3>إعدادات الصندوق</h3>
+      <div class="field"><label for="targetUrl">الرابط الذي يفتحه الزائر</label><input id="targetUrl" type="url" placeholder="https://example.com/download" autocomplete="url"></div>
+      <div class="field"><label for="boxTitle">اسم الصندوق / نص الزر</label><input id="boxTitle" maxlength="90" placeholder="اكتب الاسم"></div>
+      <div class="field"><label for="boxDescription">الوصف</label><textarea id="boxDescription" maxlength="260" placeholder="اكتب وصفًا مختصرًا للصندوق"></textarea></div>
+      <div class="field"><label for="boxColor">اللون الأساسي</label><div class="colorrow"><input id="boxColor" type="color" value="#0b4a41"><span>يُطبَّق اللون على عناصر الصندوق الرئيسية.</span></div></div>
+      <div class="actions"><button class="btn b-em" id="generateBtn" type="button"><span>إنشاء الرابط وكود التضمين</span></button><button class="btn b-ind" id="resetBtn" type="button"><span>استعادة الافتراضي</span></button></div>
+      <div id="status" class="status" role="status">جارٍ تجهيز الإعدادات…</div>
+    </section>
+    <section class="panel">
+      <div class="pbar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="previewlabel"><span>معاينة مباشرة</span><span id="previewState">جارٍ التجهيز</span></div></div>
+      <div class="previewbox"><iframe id="previewFrame" title="معاينة صندوق التحميل" loading="eager" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+      <div class="output" id="outputs" hidden>
+        <label for="shareLink">رابط الصندوق بإعداداتك</label><textarea id="shareLink" readonly></textarea><button class="btn b-ind sm" type="button" data-copy="shareLink" style="margin-top:8px"><span>نسخ الرابط</span></button>
+        <label for="embedCode">كود التضمين لموقعك</label><textarea id="embedCode" readonly></textarea><button class="btn b-em sm" type="button" data-copy="embedCode" style="margin-top:8px"><span>نسخ كود التضمين</span></button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="sec" aria-label="إعلان 1">
+  <div class="ad rv"><small>إعلان</small>
+    <div class="slot">
+      <ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-2824609624742379" data-ad-slot="4706671690"></ins>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="sh rv"><span class="eyebrow">المزايا</span><h2>أداة بسيطة بنتيجة احترافية</h2><p>كل ما تحتاجه لتضيف صندوق تحميل أنيقاً إلى موقعك دون كتابة كود.</p></div>
+  <div class="bento">
+    <article class="bc w4 hi rv"><span class="nb">01</span><h3>تخصيص كامل</h3><p>غيّر الرابط والاسم والوصف واللون، وسيتحدث الصندوق بما يناسب هوية موقعك.</p></article>
+    <article class="bc rv"><span class="nb">02</span><h3>معاينة فورية</h3><p>شاهد النتيجة أثناء الكتابة.</p></article>
+    <article class="bc rv"><span class="nb">03</span><h3>كود واحد</h3><p>إطار تضمين جاهز للصق.</p></article>
+    <article class="bc w4 rv"><span class="nb">04</span><h3>أحدث نسخة دائماً</h3><p>الصندوق يعرض آخر نسخة منشورة عند فتحه، فلا تحتاج لإعادة اللصق عند كل تحديث.</p></article>
+    <article class="bc w3 rv"><span class="nb">05</span><h3>متجاوب</h3><p>يظهر بشكل سليم على الجوال والتابلت والحاسوب.</p></article>
+    <article class="bc w3 rv"><span class="nb">06</span><h3>يناسب أي منصة</h3><p>بلوجر، ووردبريس، والمواقع المخصصة.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="sh rv"><span class="eyebrow">الخطوات</span><h2>أربع خطوات فقط</h2></div>
+  <div class="steps">
+    <article class="step rv"><div class="big">1</div><h3>أدخل بياناتك</h3><p>الرابط والاسم والوصف.</p></article>
+    <article class="step rv"><div class="big">2</div><h3>اختر اللون</h3><p>وشاهد المعاينة مباشرة.</p></article>
+    <article class="step rv"><div class="big">3</div><h3>أنشئ الكود</h3><p>اضغط زر الإنشاء وانسخ كود التضمين.</p></article>
+    <article class="step rv"><div class="big">4</div><h3>الصقه في موقعك</h3><p>في ودجت HTML أو داخل القالب.</p></article>
+  </div>
+</section>
+
+<section class="sec" aria-label="إعلانات">
+  <div class="ad2">
+    <div class="ad rv"><small>إعلان</small><div class="slot" id="slotAdimite"></div></div>
+    <div class="ad rv"><small>إعلان</small><div class="slot" id="slotBauval"><div id="container-aa5c30fa61bf6c8fe26b53e1ec07e4a5"></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="sh rv"><span class="eyebrow">الآراء</span><h2>آراء المستخدمين</h2><p>تجارب حقيقية ممن استخدموا الأداة. يسعدنا أن تشاركنا رأيك.</p></div>
+  <div class="rvw rv">
+    <div class="sum">
+      <div class="avg" data-n="avg" data-d="1">0.0</div>
+      <div class="stl" aria-hidden="true">★★★★★</div>
+      <p>من <b data-n="cnt">0</b> مراجعة</p>
+      <button class="btn b-gold" id="openRate" type="button" style="width:100%"><span>أضف تقييمك</span></button>
+    </div>
+    <div class="revs" id="revList"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sh rv"><span class="eyebrow">الأسئلة</span><h2>أسئلة شائعة</h2></div>
+  <div class="faq rv">
+    <details><summary>كيف أضع الصندوق في موقعي؟</summary><p>اضغط إنشاء الرابط وكود التضمين، انسخ كود التضمين، ثم الصقه في ودجت HTML أو قبل إغلاق وسم body في قالبك.</p></details>
+    <details><summary>هل يعمل على بلوجر ووردبريس؟</summary><p>نعم. يعمل في بلوجر عبر أداة HTML/JavaScript، وفي ووردبريس عبر كتلة HTML مخصص، وفي أي موقع يقبل كود HTML.</p></details>
+    <details><summary>هل يتحدث الصندوق تلقائياً؟</summary><p>نعم، الكود الناتج يجلب آخر نسخة منشورة عند فتحه، فلا تحتاج لإعادة اللصق عند التحديث.</p></details>
+    <details><summary>هل يمكنني تغيير الرابط والألوان لاحقاً؟</summary><p>نعم. عدّل الإعدادات هنا وأنشئ كوداً جديداً، ثم استبدل به الكود القديم في موقعك.</p></details>
+    <details><summary>هل الأداة مجانية؟</summary><p>نعم، الأداة مجانية بالكامل.</p></details>
+  </div>
+</section>
+
+<section class="sec" aria-label="مساحة إعلانية" style="padding-bottom:60px">
+  <div class="adv rv">
+    <div><span class="eyebrow">مساحة إعلانية</span><h3 class="gtxt" style="margin-top:4px">أعلن لدينا</h3><p>اعرض خدمتك أو منتجك أمام زوار مهتمين بالتصميم والأكواد والمواقع.</p></div>
+    <a class="btn b-em" id="advLink" href="advertise.html"><span>أعلن لدينا</span></a>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toastTxt">تم</span></div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="win" role="dialog" aria-labelledby="rt">
+    <button type="button" class="x" id="mx" aria-label="إغلاق">✕</button>
+    <h3 id="rt">قيّم الأداة</h3>
+    <div class="stars" id="stars">
+      <button type="button" class="s5" data-v="1" aria-label="1">★</button><button type="button" class="s5" data-v="2" aria-label="2">★</button><button type="button" class="s5" data-v="3" aria-label="3">★</button><button type="button" class="s5" data-v="4" aria-label="4">★</button><button type="button" class="s5" data-v="5" aria-label="5">★</button>
+    </div>
+    <label class="lab" for="rName">الاسم</label>
+    <input class="fld" id="rName" type="text" maxlength="80" placeholder="اكتب اسمك">
+    <label class="lab" for="rMsg">رأيك</label>
+    <textarea class="fld" id="rMsg" maxlength="3000" placeholder="شاركنا انطباعك"></textarea>
+    <div class="note" id="rNote"></div>
+    <button type="button" class="send" id="rSend">إرسال التقييم</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ===== المولّد (منطق التضمين ووضع العرض) ===== */
+(function(){
+"use strict";
+var SUPABASE_URL="https://thqsmhdmqnqjcessjokz.supabase.co";
+var SUPABASE_KEY="sb_publishable_AdGFL2OTN5ZpzELXtk1IjA_5B1o6Kng";
+var ASSET_ID="02708921-2680-49a5-aa39-5b584fc7c3be";
+var PAGE_URL="https://alqurmanix-oss.github.io/aqx-nexcode/site-embed-builder.html";
+var $=function(id){return document.getElementById(id)};
+var params=new URLSearchParams(location.search);
+function safeUrl(value){try{var u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")?u.href:""}catch(e){return ""}}
+function escAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function lighten(hex,amount){var h=hex.replace("#","");var n=parseInt(h,16);var r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.round(r+(255-r)*amount);g=Math.round(g+(255-g)*amount);b=Math.round(b+(255-b)*amount);return "#"+[r,g,b].map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function getConfig(){return {url:$("targetUrl").value.trim(),title:$("boxTitle").value.trim(),description:$("boxDescription").value.trim(),color:$("boxColor").value}}
+function makeUrl(c){var u=new URL(PAGE_URL);u.searchParams.set("render","1");u.searchParams.set("asset",ASSET_ID);u.searchParams.set("url",c.url);u.searchParams.set("title",c.title);u.searchParams.set("description",c.description);u.searchParams.set("color",c.color);return u.href}
+function renderMode(){
+ document.body.className="render-mode";
+ var b=$("builder");if(b)b.remove();
+ var asset=params.get("asset")||ASSET_ID;
+ if(asset!==ASSET_ID){document.body.innerHTML='<div class="render-error">معرّف الكود غير صالح.</div>';return}
+ var cfg={url:safeUrl(params.get("url")||""),title:(params.get("title")||"").slice(0,90),description:(params.get("description")||"").slice(0,260),color:/^#[0-9a-f]{6}$/i.test(params.get("color")||"")?params.get("color"):"#0b4a41"};
+ if(!cfg.url){document.body.innerHTML='<div class="render-error">رابط الوجهة غير صالح. ارجع إلى أداة AQX وأدخل رابطًا يبدأ بـ https:// أو http://.</div>';return}
+ fetch(SUPABASE_URL+"/rest/v1/nexcode_assets?id=eq."+encodeURIComponent(asset)+"&select=id,title,visibility,lifecycle_status,current_version_id",{headers:{apikey:SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("تعذر قراءة بيانات الكود ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length)throw new Error("الكود غير متاح أو غير منشور.");var a=rows[0];if(a.visibility!=="public"||a.lifecycle_status!=="published"||!a.current_version_id)throw new Error("هذا الكود ليس منشورًا للعامة.");return fetch(SUPABASE_URL+"/rest/v1/nexcode_versions?id=eq."+encodeURIComponent(a.current_version_id)+"&asset_id=eq."+encodeURIComponent(asset)+"&lifecycle_status=eq.published&select=html_code",{headers:{apikey:SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})})
+ .then(function(r){if(!r.ok)throw new Error("تعذر تحميل النسخة المنشورة ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length||!rows[0].html_code)throw new Error("لم يتم العثور على كود HTML منشور.");var parser=new DOMParser();var doc=parser.parseFromString(rows[0].html_code,"text/html");var title=doc.querySelector(".a3p-title");var desc=doc.querySelector(".a3p-text");var link=doc.querySelector("a.a3p-download");var toggle=doc.querySelector(".a3p-toggle");if(title&&cfg.title)title.textContent=cfg.title;if(desc&&cfg.description)desc.textContent=cfg.description;if(link){link.href=cfg.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",cfg.title||"فتح الرابط");replaceText(link,cfg.title||"افتح الرابط")}if(toggle&&cfg.title)replaceText(toggle,cfg.title);var style=doc.createElement("style");style.textContent=".a3p{--em:"+cfg.color+"!important;--jade:"+lighten(cfg.color,.28)+"!important;--gold:"+lighten(cfg.color,.48)+"!important}.a3p .a3p-toggle{background:linear-gradient(135deg,var(--jade),var(--em)) padding-box,linear-gradient(120deg,var(--gold),var(--jade),var(--em),var(--gold)) border-box!important}.a3p a.a3p-download{background:linear-gradient(135deg,var(--jade),var(--em) 70%)!important}.a3p .a3p-icon{color:var(--em)!important}.a3p .a3p-card{box-shadow:0 25px 55px -18px "+cfg.color+"88,0 0 28px "+cfg.color+"33!important}";doc.head.appendChild(style);doc.title=cfg.title||doc.title||"AQX NEXCODE";document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close()})
+ .catch(function(err){document.body.innerHTML='<div class="render-error"></div>';document.body.firstChild.textContent="AQX NEXCODE: "+err.message});
+}
+function replaceText(el,text){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3)el.removeChild(n)});el.appendChild(document.createTextNode(" "+text))}
+if(params.get("render")==="1"){renderMode();return}
+var original={};
+function setStatus(msg){$("status").textContent=msg}
+function preview(){var c=getConfig();if(!safeUrl(c.url)){ $("previewState").textContent="أدخل رابطًا صحيحًا";return} $("previewFrame").src=makeUrl(c);$("previewState").textContent="تم تحديث المعاينة"}
+function loadAsset(){
+ var url=SUPABASE_URL+"/rest/v1/nexcode_assets?id=eq."+encodeURIComponent(ASSET_ID)+"&select=id,title,description,visibility,lifecycle_status,current_version_id";
+ return fetch(url,{headers:{apikey:SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("تعذر الاتصال ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length)throw new Error("لم يتم العثور على الكود.");var a=rows[0];if(a.visibility!=="public"||a.lifecycle_status!=="published"||!a.current_version_id)throw new Error("الكود غير منشور حالياً.");original={url:"https://arabic3professional.blogspot.com/",title:a.title||"تحميل القالب",description:a.description||"",color:"#0b4a41"};$("targetUrl").value=original.url;$("boxTitle").value=original.title;$("boxDescription").value=original.description;$("boxColor").value=original.color;setStatus("");preview()})
+ .catch(function(e){setStatus("تعذر تجهيز الإعدادات: "+e.message+" حاول تحديث الصفحة.")});
+}
+$("generateBtn").addEventListener("click",function(){var c=getConfig();if(!safeUrl(c.url)){setStatus("أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://.");$("targetUrl").focus();return}if(!c.title){setStatus("اكتب اسم الصندوق أولًا.");$("boxTitle").focus();return}var link=makeUrl(c);var iframe='<iframe src="'+escAttr(link)+'" title="'+escAttr(c.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;left:0;bottom:0;width:380px;height:620px;border:0;background:transparent;z-index:2147483000"></iframe>';var mobile='<style>@media(max-width:480px){#aqx-nexcode-widget{width:100vw!important;height:620px!important;left:0!important;bottom:0!important}}</style>';iframe=iframe.replace("<iframe ","<iframe id=\"aqx-nexcode-widget\" ");$("shareLink").value=link;$("embedCode").value=mobile+iframe;$("outputs").hidden=false;preview();setStatus("تم إنشاء الرابط وكود التضمين. انسخ أحدهما وضعه في موقعك.")});
+document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){var el=$(btn.getAttribute("data-copy"));if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){setStatus("تم النسخ بنجاح.")}).catch(function(){el.select();document.execCommand("copy");setStatus("تم النسخ.")})}else{el.select();document.execCommand("copy");setStatus("تم النسخ.")}})});
+["targetUrl","boxTitle","boxDescription","boxColor"].forEach(function(id){$(id).addEventListener("input",function(){preview();$("outputs").hidden=true})});
+$("resetBtn").addEventListener("click",function(){if(original.title){$("targetUrl").value=original.url;$("boxTitle").value=original.title;$("boxDescription").value=original.description;$("boxColor").value=original.color;preview();$("outputs").hidden=true;setStatus("تمت استعادة الإعدادات الافتراضية.")}});
+loadAsset();
+})();
+</script>
+
+<script>
+/* ===== صفحة الهبوط: الصوت، الإعلانات، الإحصائيات، الأسهم ===== */
+(function(){
+'use strict';
+if(new URLSearchParams(location.search).get('render')==='1')return;
+var SB_URL='https://thqsmhdmqnqjcessjokz.supabase.co';
+var SB_KEY='sb_publishable_AdGFL2OTN5ZpzELXtk1IjA_5B1o6Kng';
+var ASSET='02708921-2680-49a5-aa39-5b584fc7c3be';
+var AD_FILE='advertise.html'; /* غيّر اسم ملف صفحة الإعلان هنا */
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return document.querySelectorAll(s)};
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#advLink').setAttribute('href',AD_FILE);
+
+/* الإعلانات الخارجية */
+function addScript(parent,src,attrs){var s=document.createElement('script');s.async=true;s.src=src;for(var k in attrs)s.setAttribute(k,attrs[k]);parent.appendChild(s)}
+addScript($('#slotAdimite'),'https://www.adimite.com/api/serve/918487ad-7841-45d7-9211-033b356a55f3?layout=fluid');
+addScript($('#slotBauval'),'https://bauval.org/21/aa5c30fa61bf6c8fe26b53e1ec07e4a5',{'fetchpriority':'high','data-cfasync':'false'});
+try{$$('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})}catch(e){}
+
+/* الصوت */
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null,master=null,soundOn=true,nb=null;
+try{soundOn=localStorage.getItem('aqx_snd')!=='0'}catch(e){}
+function ac(){
+  if(!AC||!soundOn)return null;
+  if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.85;var cp=ctx.createDynamicsCompressor();master.connect(cp);cp.connect(ctx.destination)}
+  if(ctx.state==='suspended')ctx.resume();
+  return ctx;
+}
+function noise(c){if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb}
+function tone(f,t,d,v,type){
+  var c=ac();if(!c)return;
+  var o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t;
+  o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.1,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);
+  o.connect(g);g.connect(master);o.start(n);o.stop(n+d+.05);
+}
+function tick(at,f){
+  var c=ctx,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=noise(c);b.type='bandpass';b.frequency.value=f;b.Q.value=4;
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.24,at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+.03);
+  s.connect(b);b.connect(g);g.connect(master);s.start(at);s.stop(at+.04);
+}
+var sfx={
+  pop:function(){tone(660,0,.12,.07);tone(990,.05,.16,.05)},
+  soft:function(){tone(880,0,.08,.025,'triangle')},
+  chime:function(){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,i*.09,.55,.07,'triangle')})},
+  ok:function(){[659.25,880,1318.5].forEach(function(f,i){tone(f,i*.08,.4,.08,'triangle')})},
+  down:function(){tone(440,0,.18,.07);tone(330,.1,.28,.06)},
+  zip:function(){
+    var c=ac();if(!c)return;
+    var t=0,i;
+    for(i=0;i<30;i++){t+=.05-i*.0013;tick(c.currentTime+t,1500+i*110)}
+    var o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter(),n=c.currentTime;
+    o.type='sawtooth';lp.type='lowpass';lp.frequency.value=1800;
+    o.frequency.setValueAtTime(240,n);o.frequency.exponentialRampToValueAtTime(1500,n+.9);
+    g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.025,n+.1);g.gain.linearRampToValueAtTime(.0001,n+.95);
+    o.connect(lp);lp.connect(g);g.connect(master);o.start(n);o.stop(n+1);
+    tone(1568,.95,.5,.08,'triangle');tone(2093,1,.5,.05,'triangle');
+  },
+  whoosh:function(){
+    var c=ac();if(!c)return;
+    var n=c.currentTime,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();
+    s.buffer=noise(c);s.loop=true;b.type='bandpass';b.Q.value=1.2;
+    b.frequency.setValueAtTime(300,n);b.frequency.exponentialRampToValueAtTime(5200,n+2.3);
+    g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.4,n+2);g.gain.linearRampToValueAtTime(.0001,n+2.6);
+    s.connect(b);b.connect(g);g.connect(master);s.start(n);s.stop(n+2.7);
+    tone(220,0,2.4,.05,'sine');
+    [523.25,783.99,1174.66].forEach(function(f,i){tone(f,i*.12,1.2,.06,'triangle')});
+  }
+};
+var voice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  var vs=speechSynthesis.getVoices()||[],ar=vs.filter(function(v){return /^ar/i.test(v.lang)});
+  voice=ar.filter(function(v){return /female|laila|hoda|salma|zariyah|zira|noura|amira|hala|layla/i.test(v.name)})[0]
+    ||ar.filter(function(v){return !/male|maged|naayf|hamed|shakir|tarik/i.test(v.name)})[0]||ar[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){
+  if(!soundOn||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';if(voice)u.voice=voice;u.pitch=1.45;u.rate=1.05;u.volume=.9;speechSynthesis.speak(u)}catch(e){}
+}
+var sndBtn=$('#snd');
+function paintSnd(){sndBtn.textContent=soundOn?'🔊':'🔇'}
+paintSnd();
+sndBtn.addEventListener('click',function(){
+  soundOn=!soundOn;try{localStorage.setItem('aqx_snd',soundOn?'1':'0')}catch(e){}
+  paintSnd();if(soundOn){sfx.pop()}else if('speechSynthesis' in window){speechSynthesis.cancel()}
+});
+document.addEventListener('pointerdown',function f(e){
+  document.removeEventListener('pointerdown',f,true);
+  if(!soundOn)return;
+  sfx.chime();
+  if(!e.target.closest||!e.target.closest('button,a,input,textarea'))say('أهلاً بيك! جاهزين نصمم صندوقك؟');
+},true);
+if(window.matchMedia&&matchMedia('(hover:hover)').matches){
+  $$('.btn,.ab,.bc').forEach(function(el){el.addEventListener('pointerenter',function(){if(ctx)sfx.soft()})});
+}
+
+/* مساعدات */
+var tmr;
+function toast(t){
+  $('#toastTxt').textContent=t;var el=$('#toast');
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(tmr);tmr=setTimeout(function(){el.classList.remove('show')},2200);
+}
+function burst(x,y){
+  if(reduced)return;
+  var cols=['#b88a2e','#0f6b57','#c2562f','#e9cf8e','#2c668f'],i,e,a,d;
+  for(i=0;i<18;i++){
+    e=document.createElement('i');e.className='cf';a=Math.random()*6.283;d=50+Math.random()*100;
+    e.style.cssText='left:'+x+'px;top:'+y+'px;background:'+cols[i%5];
+    e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');
+    document.body.appendChild(e);(function(el){setTimeout(function(){el.remove()},950)})(e);
+  }
+}
+function center(el){var r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+function fmt(x,d){return d?x.toFixed(d):String(Math.round(x))}
+function setN(k,v){
+  $$('[data-n="'+k+'"]').forEach(function(el){
+    var d=+el.dataset.d||0,from=parseFloat(el.dataset.v||'0')||0,to=Number(v)||0;
+    el.dataset.v=to;
+    if(reduced||from===to){el.textContent=fmt(to,d);return}
+    var t0=performance.now();
+    (function s(n){var p=Math.min(1,Math.max(0,(n-t0)/700)),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e,d);if(p<1)requestAnimationFrame(s)})(t0);
+  });
+}
+
+/* فاصل 15 ثانية */
+(function(){
+  var g=$('#gate'),bar=$('#gateBar'),total=15000,acc=0,last=performance.now();
+  document.documentElement.classList.add('locked');
+  (function loop(now){
+    acc+=document.hidden?0:Math.max(0,now-last);last=now;
+    var p=Math.min(1,acc/total);bar.style.transform='scaleX('+p+')';
+    if(p>=1){g.classList.add('done');document.documentElement.classList.remove('locked');setTimeout(function(){g.remove()},900);return}
+    requestAnimationFrame(loop);
+  })(last);
+})();
+
+/* ظهور تدريجي + غبار ذهبي */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+$$('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+var cv=$('#dust'),cx=cv.getContext('2d'),W=0,H=0,dp=Math.min(window.devicePixelRatio||1,2),P=[],i;
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp}
+rs();addEventListener('resize',rs);
+for(i=0;i<45;i++)P.push({x:Math.random(),y:Math.random(),r:1.5+Math.random()*2.5,s:.02+Math.random()*.05,p:Math.random()*6.28});
+if(!reduced)(function dust(t){
+  if(!document.hidden){
+    cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,W,H);
+    P.forEach(function(q){q.y-=q.s/60;if(q.y<-.02){q.y=1.02;q.x=Math.random()}
+      cx.globalAlpha=Math.max(.05,.25+.35*Math.sin(t/900+q.p));cx.fillStyle='#b88a2e';
+      cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(.785);cx.fillRect(-q.r,-q.r,q.r*2,q.r*2);cx.restore()});
+  }
+  requestAnimationFrame(dust);
+})(0);
+
+/* سهم الصعود */
+var up=$('#up');
+addEventListener('scroll',function(){up.classList.toggle('show',scrollY>500)},{passive:true});
+up.addEventListener('click',function(){
+  sfx.zip();
+  up.classList.remove('go');void up.offsetWidth;up.classList.add('go');
+  setTimeout(function(){up.classList.remove('go')},1000);
+  scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+});
+
+/* سهم الرجوع الذكي */
+(function(){
+  var b=$('#back'),ref=document.referrer,host='',same=false;
+  try{var u=new URL(ref);host=u.hostname;same=u.origin===location.origin&&u.pathname===location.pathname}catch(e){}
+  if((ref&&!same)||history.length>1){b.classList.add('show');if(host)$('#backTxt').textContent='العودة إلى '+host}
+  b.addEventListener('click',function(){
+    sfx.pop();
+    if(history.length>1){history.back();if(ref&&!same)setTimeout(function(){location.href=ref},600)}
+    else if(ref)location.href=ref;
+  });
+})();
+
+/* بوابة المثال الحي */
+function portal(url){
+  if(reduced){location.href=url;return}
+  if(portal.b)return;portal.b=1;
+  var ov=document.createElement('div');ov.className='portal';
+  var c2=document.createElement('canvas'),tx=document.createElement('div'),sk=document.createElement('button');
+  tx.className='ptx';tx.textContent='نفتح لك المثال…';sk.type='button';sk.textContent='تخطي';
+  ov.appendChild(c2);ov.appendChild(tx);ov.appendChild(sk);document.body.appendChild(ov);
+  requestAnimationFrame(function(){ov.classList.add('on')});
+  sfx.whoosh();
+  var c=c2.getContext('2d'),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);
+  c2.width=w*d;c2.height=h*d;
+  var cols=['#0f6b57','#b88a2e','#c2562f','#2c668f','#e9cf8e'],st=[],k,done=0,t0=performance.now();
+  for(k=0;k<260;k++)st.push({a:Math.random()*6.283,r:Math.random(),s:.4+Math.random()*1.2,c:cols[k%5]});
+  function end(){if(done)return;done=1;location.href=url}
+  sk.onclick=end;
+  (function f(n){
+    if(done)return;
+    var t=(n-t0)/1000,m=Math.max(w,h)*.7,cx2=w/2,cy2=h/2,sp=Math.min(1,Math.max(0,t/1.6));
+    c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+    st.forEach(function(s){
+      s.r+=.004*s.s*(1+sp*9);if(s.r>1.2){s.r=.02;s.a=Math.random()*6.283}
+      var r1=s.r*m,r0=Math.max(0,s.r-.05*(1+sp*5))*m;
+      c.strokeStyle=s.c;c.globalAlpha=Math.min(1,s.r*1.5);c.lineWidth=1+s.r*2.5;
+      c.beginPath();c.moveTo(cx2+Math.cos(s.a)*r0,cy2+Math.sin(s.a)*r0);c.lineTo(cx2+Math.cos(s.a)*r1,cy2+Math.sin(s.a)*r1);c.stroke();
+    });
+    c.globalAlpha=.9;
+    var rg=c.createRadialGradient(cx2,cy2,0,cx2,cy2,Math.min(w,h)*.25*(1+sp));
+    rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=rg;c.fillRect(0,0,w,h);
+    if(t>2.1)ov.style.background='#fff';
+    if(t>2.6){end();return}
+    requestAnimationFrame(f);
+  })(t0);
+}
+var demo=$('#demoLink');
+demo.addEventListener('click',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button>0)return;
+  e.preventDefault();portal(demo.href);
+});
+
+/* تفاعل المولّد */
+$('#generateBtn').addEventListener('click',function(){
+  setTimeout(function(){
+    var o=$('#outputs');
+    if(o&&!o.hidden){sfx.ok();say('تم إنشاء الكود، انسخه الآن.');o.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'})}
+  },30);
+});
+
+/* الاتصال بالبيانات الحقيقية */
+function mkId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+}
+function guestId(){
+  var k='aqx_nexcode_guest_v1';
+  try{var v=localStorage.getItem(k);if(v&&/^[0-9a-f-]{36}$/i.test(v))return v;v=mkId();localStorage.setItem(k,v);return v}catch(e){return mkId()}
+}
+var guest=guestId(),db=null;
+var M={copy_count:0,like_count:0,dislike_count:0,rating_average:0,rating_count:0},vote=null,voteRow=null,busy={v:0,r:0};
+
+function stars(n){n=Math.max(0,Math.min(5,Number(n)||0));return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function renderMetrics(){
+  setN('copy',M.copy_count);setN('like',M.like_count);setN('dislike',M.dislike_count);
+  setN('avg',Number(M.rating_average||0));setN('cnt',M.rating_count);
+  $('#bLike').classList.toggle('on',vote===1);
+  $('#bDis').classList.toggle('on',vote===-1);
+  if(M.rating_count>0){
+    try{
+      var ld=JSON.parse($('#ld').textContent);
+      ld.aggregateRating={'@type':'AggregateRating','ratingValue':Number(M.rating_average).toFixed(1),'ratingCount':Number(M.rating_count),'bestRating':'5','worstRating':'1'};
+      $('#ld').textContent=JSON.stringify(ld);
+    }catch(e){}
+  }
+}
+function renderReviews(rows){
+  var l=$('#revList');l.textContent='';
+  if(!rows.length){var em=document.createElement('div');em.className='empty';em.textContent='كن أول من يترك تقييماً ويساعد الآخرين.';l.appendChild(em);return}
+  rows.forEach(function(r){
+    var d=document.createElement('div');d.className='rev';
+    var nm=r.title||'زائر',h=((nm.charCodeAt(0)||65)*37)%360;
+    var p=document.createElement('div');p.className='pic';p.textContent=nm.charAt(0);
+    p.style.background='linear-gradient(135deg,hsl('+h+' 55% 45%),hsl('+((h+40)%360)+' 55% 35%))';
+    var b=document.createElement('div'),a=document.createElement('div'),s=document.createElement('div'),t=document.createElement('p');
+    a.className='nm';a.textContent=nm;s.className='sr';s.textContent=stars(r.rating);t.textContent=r.review_body||'';
+    b.appendChild(a);b.appendChild(s);b.appendChild(t);d.appendChild(p);d.appendChild(b);l.appendChild(d);
+  });
+}
+async function loadRemote(){
+  if(!db)return;
+  var m=await db.from('nexcode_asset_metrics').select('copy_count,like_count,dislike_count,rating_average,rating_count').eq('asset_id',ASSET).maybeSingle();
+  if(m.error)throw m.error;if(m.data)M=m.data;
+  var v=await db.from('nexcode_asset_votes').select('id,guest_id,vote').eq('asset_id',ASSET).eq('guest_id',guest).maybeSingle();
+  if(v.error)throw v.error;
+  voteRow=v.data||null;vote=voteRow?Number(voteRow.vote):null;
+  var r=await db.from('nexcode_reviews').select('rating,title,review_body,created_at').eq('asset_id',ASSET).eq('moderation_status','approved').order('created_at',{ascending:false}).limit(30);
+  if(r.error)throw r.error;
+  renderMetrics();renderReviews(r.data||[]);
+}
+function refresh(){loadRemote().catch(function(e){console.error('[AQX NEXCODE] load:',e)})}
+async function recordCopy(){
+  if(!db)return;
+  var r=await db.from('nexcode_access_events').insert({asset_id:ASSET,version_id:null,event_type:'copy',source_origin:location.origin,event_key:mkId()});
+  if(r.error)throw r.error;
+  await loadRemote();
+}
+async function saveVote(val){
+  if(busy.v||!db)return;busy.v=1;
+  try{
+    if(voteRow&&vote===val){var d=await db.from('nexcode_asset_votes').delete().eq('id',voteRow.id).eq('guest_id',guest);if(d.error)throw d.error}
+    else if(voteRow){var u=await db.from('nexcode_asset_votes').update({vote:val}).eq('id',voteRow.id).eq('guest_id',guest);if(u.error)throw u.error}
+    else{var a=await db.from('nexcode_asset_votes').insert({asset_id:ASSET,user_id:null,guest_id:guest,vote:val});if(a.error)throw a.error}
+    await loadRemote();
+  }catch(err){console.error('[AQX NEXCODE] vote:',err);toast('لم يُحفظ التصويت، حاول مرة أخرى');try{await loadRemote()}catch(_){}}
+  finally{busy.v=0}
+}
+/* نسخ كود التضمين = نسخة محسوبة */
+$$('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    var which=btn.getAttribute('data-copy');
+    var c=center(btn);burst(c[0],c[1]);sfx.ok();
+    if(which==='embedCode'){
+      toast('تم نسخ كود التضمين');say('تم النسخ! الصقه في موقعك.');
+      recordCopy().catch(function(err){console.error('[AQX NEXCODE] copy tracking:',err)});
+    }else toast('تم نسخ الرابط');
+  });
+});
+$('#bLike').addEventListener('click',function(e){var was=vote===1;saveVote(1);if(!was){sfx.ok();burst(e.clientX,e.clientY);say('ذوقك حلو أوي!')}else sfx.pop()});
+$('#bDis').addEventListener('click',function(){var was=vote===-1;saveVote(-1);if(!was){sfx.down();say('تمام، هنحاول نحسّنها.')}else sfx.pop()});
+$('#bShr').addEventListener('click',function(){
+  sfx.pop();
+  var data={title:document.title,text:'مولّد صندوق تحميل للمواقع — جرّبه الآن',url:location.href.split('?')[0]};
+  if(navigator.share){navigator.share(data).then(function(){say('شكراً للمشاركة!')}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){toast('تم نسخ رابط الصفحة');say('شكراً للمشاركة!')},function(){})}
+});
+
+/* نافذة التقييم */
+var modal=$('#modal'),rate=0;
+function openM(o){modal.classList.toggle('show',o);modal.setAttribute('aria-hidden',String(!o));if(o)sfx.pop()}
+function paint(v){$$('#stars .s5').forEach(function(s){s.classList.toggle('on',+s.dataset.v<=v)})}
+$('#bRate').addEventListener('click',function(){openM(true)});
+$('#openRate').addEventListener('click',function(){openM(true)});
+$('#mx').addEventListener('click',function(){openM(false)});
+modal.addEventListener('click',function(e){if(e.target===modal)openM(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')openM(false)});
+$$('#stars .s5').forEach(function(s){
+  s.addEventListener('click',function(){rate=+s.dataset.v;paint(rate);tone(500+rate*120,0,.25,.08,'triangle')});
+  s.addEventListener('mouseenter',function(){paint(+s.dataset.v)});
+});
+$('#stars').addEventListener('mouseleave',function(){paint(rate)});
+function rnote(m,ok){var n=$('#rNote');n.textContent=m||'';n.style.color=ok?'#0b8068':'#d63b3b'}
+$('#rSend').addEventListener('click',async function(){
+  if(busy.r)return;busy.r=1;
+  try{
+    var name=$('#rName').value.trim(),msg=$('#rMsg').value.trim();
+    if(!rate){rnote('اختر عدد النجوم أولاً');return}
+    if(!name){rnote('اكتب اسمك من فضلك');return}
+    if(!msg){rnote('اكتب رأيك من فضلك');return}
+    if(!db){rnote('تعذر الإرسال الآن');return}
+    rnote('جارٍ إرسال تقييمك…',true);
+    var res=await db.functions.invoke('nexcode-review-moderator',{body:{asset_id:ASSET,guest_id:guest,rating:rate,title:name,review_body:msg}});
+    if(res.error){
+      var det=res.error.message||'';
+      if(/duplicate_submission|409/i.test(det)){rnote('سبق وأرسلت مراجعة مكررة.');return}
+      throw res.error;
+    }
+    var dec=res.data||{};
+    if(dec.status==='duplicate'){rnote(dec.message||'سبق وأرسلت مراجعة.');return}
+    if(dec.status==='rejected'){rnote(dec.message||'لم تُقبل المراجعة للنشر.');return}
+    $('#rName').value='';$('#rMsg').value='';rate=0;paint(0);
+    rnote(dec.message||'تم استلام المراجعة.',true);
+    sfx.chime();toast(dec.status==='approved'?'تم نشر تقييمك، شكراً لك':'تم استلام تقييمك للمراجعة');say('شكراً على تقييمك!');
+    await loadRemote();
+    setTimeout(function(){openM(false);rnote('')},1400);
+  }catch(err){console.error('[AQX NEXCODE] review:',err);rnote('تعذر إرسال المراجعة الآن. حاول مرة أخرى.')}
+  finally{busy.r=0}
+});
+
+/* تحميل مكتبة الاتصال ثم تشغيل الإحصائيات */
+var sbs=document.createElement('script');
+sbs.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+sbs.onload=function(){
+  if(window.supabase&&window.supabase.createClient){
+    db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{'x-aqx-guest-id':guest}}});
+    refresh();setInterval(function(){if(!document.hidden)refresh()},45000);
+  }
+};
+document.head.appendChild(sbs);
+})();
+</script>
+</body>
+</html>
