@@ -449,12 +449,16 @@ function notes(){
 }
 const readKey="aqx_notes_read";
 function nCount(){
- const seen=String(LS(readKey,"")),activity=communityState.activity||[];
- const unread=activity.filter(a=>!seen||String(a.created_at)>seen).length+($("chest")&&!$("chest").disabled?1:0);
+ const seen=communityState.profile?.last_notification_at?Date.parse(communityState.profile.last_notification_at):0;
+ const activity=communityState.activity||[];
+ const unread=activity.filter(a=>!seen||Date.parse(a.created_at)>seen).length+($("chest")&&!$("chest").disabled?1:0);
  $("nb").textContent=unread;$("nb").style.display=unread>0?"grid":"none";
 }
 function openNotes(){$("notesList").innerHTML=notes().map(x=>'<div class="nt"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div></div>').join("");snd("bell");openModal("notesModal");say("لديك إشعارات جديدة")}
-function readNotes(){const latest=(communityState.activity||[])[0]?.created_at||new Date().toISOString();SV(readKey,latest);nCount();closeModal("notesModal")}
+async function readNotes(){
+ try{await api("notifications_read",{display_name:localStorage.getItem("aqx_community_display_name")||"زائر"});await refreshCommunityState();closeModal("notesModal")}
+ catch(e){toast(e.message)}
+}
 
 /* ===== تنقل ===== */
 function smartBack(){const ref=document.referrer;if(history.length>1&&ref)history.back();else if(ref)location.href=ref;else location.href=HOME_URL}
