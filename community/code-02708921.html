@@ -388,7 +388,7 @@ async function sendMessage(){
  }catch(e){toast(e.message)}
 }
 async function mv(id,v){
- try{await api("message_vote",{message_id:id,access_token:active.access_token,vote:v,display_name:$("messageName").value||"زائر"});const r=await api("messages",{room_id:active.id,access_token:active.access_token});renderMsgs(r.messages||[]);snd("like")}
+ try{await api("message_vote",{message_id:id,access_token:active.access_token,vote:v,display_name:$("messageName").value||"زائر"});const r=await api("messages",{room_id:active.id,access_token:active.access_token});renderMsgs(r.messages||[]);await refreshCommunityState();snd("like")}
  catch(e){toast(e.message)}
 }
 function mr(id){const b=$("mrb-"+id);if(b.innerHTML){b.innerHTML="";return}b.innerHTML='<div class="rform"><textarea id="mrt-'+id+'" rows="2" placeholder="اكتب ردك…"></textarea><button class="btn pri" onclick="mrs(\''+id+'\')">نشر الرد</button></div>'}
