@@ -287,7 +287,7 @@ function stars(){$("reviewStarPicker").innerHTML=[1,2,3,4,5].map(n=>'<button typ
 function setRate(n){rate=n;snd("like");stars()}
 /* ===== الاتصال ===== */
 function guest(){let g=localStorage.getItem("aqx_nexcode_community_guest");if(!g){g=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();localStorage.setItem("aqx_nexcode_community_guest",g)}return g}
-function newGuestToken(){const b=crypto.getRandomValues(new Uint8Array(32));return btoa(String.fromCharCode(...b)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"")}
+function newGuestToken(){const b=crypto.getRandomValues(new Uint8Array(32));return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")}
 async function guestIdentity(){
  const guestId=guest();let token=localStorage.getItem("aqx_nexcode_community_guest_token");
  if(!token){token=newGuestToken();localStorage.setItem("aqx_nexcode_community_guest_token",token)}
