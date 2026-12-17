@@ -214,7 +214,7 @@ const COMMUNITY_API=AQX_API_URL+"/functions/v1/nexcode-code-community",REVIEW_AP
 const T=Date.now();
 const DEMO={reviews:[{id:"d1",title:"نور",rating:5,review_body:"الصندوق أنيق وسهل التركيب، زاد التحميلات على مدونتي بشكل ملحوظ.",likes:12,dislikes:0,avatar_id:1,country_code:"EG",created_at:T-36e5,replies:[{display_name:"سلمى",reply_body:"جرّبته وأعجبني جدًا",avatar_id:5,created_at:T-18e5}]},{id:"d2",title:"كريم",rating:4,review_body:"تصميم جميل وخفيف.",likes:5,dislikes:1,avatar_id:3,country_code:"SA",created_at:T-72e5,replies:[]},{id:"d3",title:"ليلى",rating:5,review_body:"أفضل صندوق تحميل جربته حتى الآن!",likes:9,dislikes:0,avatar_id:6,country_code:"MA",created_at:T-9e6,replies:[]}],rooms:[{id:"r1",room_name:"تطوير وتحسين الصندوق",description:"أفكار لتحسين الألوان والحركة",privacy:"public",owner_name:"AQX",message_count:4,created_at:T-5e6}]};
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let data=null,rooms=[],filter="all",rate=5,active=null,sound=LS("aqx_snd",true),demo=false,communityState={ideas:[],experiences:[],activity:[],leaders:[],my_rewards:[],poll:null};
+let data=null,rooms=[],filter="all",rate=5,active=null,sound=LS("aqx_snd",true),communityState={ideas:[],experiences:[],activity:[],leaders:[],my_rewards:[],poll:null};
 let me=LS("aqx_me",{xp:0,streak:0,last:"",giftDay:"",rev:0,rep:0,msg:0,room:0,idea:0,poll:"",likes:0});
 let ideas=[],myV={},cm={},nameAv=LS("aqx_nameav",{});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -291,7 +291,13 @@ async function load(){
  }
 }
 
-function ticker(){const l=["✦ رأيك اليوم يصنع نسخة الغد","🔥 حافظ على سلسلة أيامك واجمع الأوسمة","💡 فكرة واحدة منك قد تتحول إلى ميزة للجميع","🎁 هديتك اليومية تنتظرك في الأعلى","🌍 أصدقاء من كل بلد يشاركون تجاربهم الآن","🏅 تصدّر لوحة المتألقين بالمراجعات والردود"];(data.reviews||[]).slice(0,3).forEach(r=>l.push("💬 "+esc(r.title||"زائر")+" قيّم الكود "+r.rating+" من 5"));$("tickTxt").innerHTML=l.map(x=>"<span>"+x+"</span>").join("")}
+function ticker(){
+ const l=["✦ رأيك اليوم يصنع نسخة الغد","🔥 حافظ على سلسلة أيامك واجمع الأوسمة","💡 فكرة واحدة منك قد تتحول إلى ميزة للجميع","🎁 هديتك اليومية تنتظرك في الأعلى","🌍 أصدقاء من كل بلد يشاركون تجاربهم الآن","🏅 تصدّر لوحة المتألقين بالمراجعات والردود"];
+ (communityState.activity||[]).slice(0,8).forEach(a=>l.push("✦ "+esc(a.actor_name||"زائر")+" · "+esc(a.summary||"نشاط جديد")));
+ (data?.reviews||[]).slice(0,3).forEach(r=>l.push("💬 "+esc(r.title||"زائر")+" قيّم الكود "+r.rating+" من 5"));
+ $("tickTxt").innerHTML=l.map(x=>"<span>"+x+"</span>").join("");
+}
+
 function renderReviews(){let rows=(data.reviews||[]).slice();if(filter==="helpful")rows.sort((a,b)=>(b.likes-b.dislikes)-(a.likes-a.dislikes));if(filter==="recent")rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));const root=$("reviewsList");
  if(!rows.length){root.innerHTML='<div class="empty"><div style="font-size:40px">✍️</div><b>مساحتك الأولى هنا</b>كن صاحب أول مراجعة واكسب وسام «أول خطوة».</div>';return}
  root.innerHTML=rows.map(r=>{const rp=(r.replies||[]).map(x=>'<div class="rep"><b>'+esc(x.display_name||"زائر")+'</b> · '+dl(x.created_at)+'<div>'+esc(x.reply_body)+'</div></div>').join("");
@@ -302,7 +308,14 @@ async function vote(id,v){
 }
 
 function replyForm(id){const b=$("rb-"+id);if(b.innerHTML){b.innerHTML="";return}b.innerHTML='<div class="rform"><input id="rn-'+id+'" placeholder="اسمك" maxlength="40" value="'+esc(localStorage.getItem("aqx_community_display_name")||"")+'"><div class="avs" id="rap-'+id+'"></div><textarea id="rt-'+id+'" rows="2" maxlength="2000" placeholder="اكتب ردك…"></textarea><button class="btn pri" onclick="sendReply(\''+id+'\')">نشر الرد</button></div>';avPicker("rap-"+id)}
-async function sendReply(id){const n=$("rn-"+id).value.trim(),t=$("rt-"+id).value.trim();if(n.length<2||!t)return toast("اكتب اسمك وردك أولًا");localStorage.setItem("aqx_community_display_name",n);if(demo){const r=data.reviews.find(x=>x.id===id);r.replies.push({display_name:n,reply_body:t,avatar_id:selAv(),created_at:Date.now()})}else{try{await api("reply_review",{review_id:id,display_name:n,reply_body:t,avatar_id:selAv()});await load()}catch(e){return toast(e.message)}}me.rep++;renderReviews();renderLeaders();xpAdd(10,"رد جميل");done("💌","وصل ردك","شكرًا لإثراء النقاش.","وصل ردك، شكراً لك")}
+async function sendReply(id){
+ const n=$("rn-"+id).value.trim(),t=$("rt-"+id).value.trim();
+ if(n.length<2||!t)return toast("اكتب اسمك وردك أولًا");
+ localStorage.setItem("aqx_community_display_name",n);
+ try{await api("reply_review",{review_id:id,display_name:n,reply_body:t,avatar_id:selAv()});await load();done("💌","وصل ردك","شكرًا لإثراء النقاش.","وصل ردك، شكراً لك")}
+ catch(e){toast(e.message)}
+}
+
 async function shareText(title,text,hash){const u=new URL(location.href);u.hash=hash;try{if(navigator.share)await navigator.share({title,text,url:u.toString()});else{await navigator.clipboard.writeText(text+" "+u);toast("تم نسخ الرابط")}}catch(e){}}
 function sharePage(){shareText(document.title,"انضم لمجتمع صندوق القرماني الذهبي واجمع نقاطك ✨","")}
 function renderRooms(){$("roomsList").innerHTML=rooms.length?rooms.map(r=>'<article class="room"><div style="display:flex;justify-content:space-between"><h3>'+esc(r.room_name)+'</h3><span class="tag '+(r.privacy==="public"?"":"pv")+'">'+(r.privacy==="public"?"عامة":"خاصة")+'</span></div><p>'+esc(r.description||"غرفة نقاش حول الكود")+'</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mut)"><span>'+esc(r.owner_name||"زائر")+' · '+Number(r.message_count||0)+' رسالة</span><button class="btn pri" onclick="enterRoom(\''+r.id+'\')">ادخل الغرفة</button></div></article>').join(""):'<div class="empty" style="grid-column:1/-1"><div style="font-size:40px">🚪</div><b>لا غرف بعد</b>افتح أول غرفة واجمع المهتمين حولك.</div>'}
@@ -416,10 +429,20 @@ async function votePoll(i){
 }
 
 /* ===== الإشعارات ===== */
-function notes(){const n=[];if(me.giftDay!==new Date().toDateString())n.push(["🎁","هديتك اليومية جاهزة","افتحها الآن واجمع نقاطًا مفاجئة",1]);if(me.streak)n.push(["🔥","سلسلتك "+me.streak+" يوم","لا تقطعها، عُد غدًا",0]);const r=(data?.reviews||[])[0];if(r)n.push(["💬","مراجعة جديدة من "+(r.title||"زائر"),r.rating+" من 5 — "+(r.review_body||"").slice(0,60),0]);const rp=(data?.reviews||[]).flatMap(x=>x.replies||[])[0];if(rp)n.push(["💌","رد جديد من "+(rp.display_name||"زائر"),(rp.reply_body||"").slice(0,60),0]);if(rooms[0])n.push(["🚪","غرفة نشطة: "+rooms[0].room_name,"انضم الآن للنقاش",0]);n.push(["🏅","لوحة المتألقين تتحدث","اجمع النقاط لتظهر اسمك",0]);return n}
-const readKey="aqx_notes_read";function nCount(){const n=notes().length-LS(readKey,0);$("nb").textContent=Math.max(0,n);$("nb").style.display=n>0?"grid":"none"}
+function notes(){
+ const n=[];
+ if($("chest")&&!$("chest").disabled)n.push(["🎁","هديتك اليومية جاهزة","افتحها الآن واجمع نقاطًا مفاجئة",1]);
+ (communityState.activity||[]).slice(0,12).forEach(a=>{
+  const icons={review:"⭐",reply:"💌",room:"🚪",message:"💬",idea:"💡",experience:"📸",message_reply:"↩"};
+  n.push([icons[a.activity_type]||"🔔",a.actor_name||"زائر",a.summary||"نشاط جديد",0]);
+ });
+ return n;
+}
+const readKey="aqx_notes_read";
+function nCount(){const n=notes().length-Number(LS(readKey,0));$("nb").textContent=Math.max(0,n);$("nb").style.display=n>0?"grid":"none"}
 function openNotes(){$("notesList").innerHTML=notes().map(x=>'<div class="nt"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div></div>').join("");snd("bell");openModal("notesModal");say("لديك إشعارات جديدة")}
 function readNotes(){SV(readKey,notes().length);nCount();closeModal("notesModal")}
+
 /* ===== تنقل ===== */
 function smartBack(){const ref=document.referrer;if(history.length>1&&ref)history.back();else if(ref)location.href=ref;else location.href=HOME_URL}
 function goTop(){const b=$("up");b.classList.add("flip");snd("zip");scrollTo({top:0,behavior:"smooth"});setTimeout(()=>b.classList.remove("flip"),700)}
