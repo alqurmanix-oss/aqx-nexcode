@@ -41,7 +41,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}h1
 @keyframes fl{50%{transform:translateY(-12px) rotate(4deg)}}.chest:disabled .orb{filter:grayscale(.7);animation:none}.chest b{display:block;margin-top:24px;font-size:14px}.chest small{color:var(--mut)}
 .tick{overflow:hidden;border-radius:18px;background:#fff9;border:1px solid var(--line);padding:9px 0;margin-bottom:6px}.tick div{display:inline-block;white-space:nowrap;animation:mq 40s linear infinite;padding-inline-start:100%}.tick span{margin:0 26px;font-size:13px;color:var(--mut)}@keyframes mq{to{transform:translateX(100%)}}
 .ad{border-radius:22px;background:linear-gradient(135deg,#fff,#fbf1e3);border:1px dashed #dcc9a8;padding:12px;margin:14px 0;text-align:center;overflow:hidden}.ad:before{content:"مساحة إعلانية";display:block;font-size:10px;color:#a38a5d;margin-bottom:6px}
-.tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
 .tab{border:1px solid var(--line);background:#fff;border-radius:22px;padding:14px 8px;text-align:center;transition:.3s;position:relative;overflow:hidden}.tab i{display:block;font-style:normal;font-size:24px;transition:.3s}.tab b{font-size:13px}.tab:hover i{transform:scale(1.25) rotate(-8deg)}
 .tab.on{background:linear-gradient(145deg,#fff,#efe6ff);border-color:#cbbaff;box-shadow:0 16px 36px rgba(106,69,232,.22);transform:translateY(-4px)}.tab.on:after{content:"";position:absolute;bottom:0;left:25%;right:25%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--plum))}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start;padding-bottom:70px}
@@ -130,6 +130,7 @@ input,textarea,select{width:100%;border:1px solid #e3d8f0;border-radius:14px;pad
  <button class="tab" data-p="ideas"><i>💡</i><b>بنك الأفكار</b></button>
  <button class="tab" data-p="challenge"><i>🧪</i><b>المهام والتجارب</b></button>
  <button class="tab" data-p="leaders"><i>🏅</i><b>المتألقون</b></button>
+ <button class="tab" data-p="redeem"><i>🎟️</i><b>استبدال النقاط</b></button>
 </nav>
 
 <div class="layout"><main>
@@ -157,6 +158,38 @@ input,textarea,select{width:100%;border:1px solid #e3d8f0;border-radius:14px;pad
   <div class="head"><div><h2>المتألقون</h2><div class="sub">نقاط من المراجعات والردود والتفاعل</div></div></div>
   <div class="lead" id="leadList"></div>
   <a class="portal" href="top-contributors.html"><div class="gem">👑</div><div><b>منصة المتألقين</b><small>تعرّف على نجوم المجتمع</small></div></a>
+ </section>
+ <section class="pane panel" id="p-redeem">
+  <div class="head"><div><h2>🎟️ استبدال النقاط</h2><div class="sub">حوّل نقاط مجتمعك إلى كود استبدال آمن</div></div></div>
+  <div style="border:1px solid #eadfca;border-radius:22px;padding:20px;background:linear-gradient(145deg,#fff,#fff8e9);text-align:center">
+   <div style="font-size:13px;color:var(--mut)">رصيد نقاطك الحالي</div>
+   <div id="redeemBalance" style="font-size:38px;font-weight:900;color:#9a6a19;margin:6px 0">—</div>
+   <div id="redeemStatus" style="font-weight:800;margin:8px 0">جارٍ التحقق من رصيدك…</div>
+   <div style="height:9px;background:#eee5d7;border-radius:20px;overflow:hidden;margin:14px 0"><div id="redeemProgress" style="height:100%;width:0;background:linear-gradient(90deg,#d5a84c,#9a6a19);transition:width .4s"></div></div>
+   <div id="redeemRemaining" class="sub"></div>
+  </div>
+  <div id="redeemForm" style="display:none;margin-top:18px">
+   <div class="fld"><label for="redeemEmail">البريد الإلكتروني الذي ستستخدمه عند استبدال الكود</label><input id="redeemEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
+   <button class="btn pri" id="redeemGenerate" onclick="generateRedemption()" style="width:100%">🔐 توليد كود الاستبدال</button>
+   <div class="sub" style="margin-top:10px">سيتم خصم 10,000 نقطة عند إصدار الكود. يمكنك إصدار كود جديد كلما وصل رصيدك إلى 10,000 نقطة مرة أخرى.</div>
+  </div>
+  <div id="redeemResult" style="display:none;margin-top:18px;border:1px solid #dfd1b3;border-radius:20px;padding:18px;background:#fffdf8">
+   <div style="font-weight:900;margin-bottom:8px">تم إصدار كودك بنجاح</div>
+   <input id="redeemCode" readonly style="font-family:monospace;direction:ltr;text-align:center;font-size:17px;font-weight:900;letter-spacing:1px">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button class="btn pri" onclick="copyRedemptionCode()">نسخ الكود</button>
+    <button class="btn" onclick="downloadRedemptionCode()">تنزيل الكود</button>
+   </div>
+   <div style="margin-top:16px;line-height:1.9">
+    <b>الخطوات التالية</b>
+    <ol style="padding-inline-start:22px;margin:8px 0">
+     <li>احتفظ بالكود في مكان آمن، فهو يظهر لك عند إصداره فقط.</li>
+     <li>افتح حساب AQX أو أنشئ حسابًا بالبريد الإلكتروني الذي أدخلته.</li>
+     <li>استخدم كود الاستبدال في صفحة استبدال النقاط بحساب AQX عندما تكون الخدمة متاحة.</li>
+    </ol>
+    <div class="sub">هذا الإصدار ينشئ ويسجل الكود داخل مجتمع NEXCODE فقط؛ تفعيل الاستبدال في حساب AQX سيتم عبر نظام مستقل لاحقًا.</div>
+   </div>
+  </div>
  </section>
 </main>
 <aside class="side">
@@ -241,6 +274,41 @@ const lvlOf=x=>Math.min(5,Math.floor(Math.sqrt(x/25)));
 async function xpAdd(n,why){await refreshCommunityState();toast("+"+n+" نقطة · "+why)}
 function rewardCounts(){const counts={};(communityState.my_rewards||[]).forEach(x=>counts[x.action_key]=(counts[x.action_key]||0)+1);return counts}
 async function refreshCommunityState(){try{communityState=await api("community_state");applyCommunityState();paintMe();}catch(e){toast("تعذر تحديث بيانات المجتمع")}}
+function renderRedemption(){
+ const xp=Number(communityState.profile?.xp??me.xp??0),need=Math.max(0,10000-xp),ready=xp>=10000;
+ $("redeemBalance").textContent=xp.toLocaleString("en-US")+" نقطة";
+ $("redeemStatus").textContent=ready?"متاح الآن — وصلت للحد الأدنى":"غير متاح حاليًا — اجمع المزيد من النقاط";
+ $("redeemStatus").style.color=ready?"#21834b":"#9a6a19";
+ $("redeemProgress").style.width=Math.min(100,xp/10000*100)+"%";
+ $("redeemRemaining").textContent=ready?"يمكنك إصدار كود مقابل 10,000 نقطة.": "متبقي "+need.toLocaleString("en-US")+" نقطة للوصول إلى الحد الأدنى.";
+ $("redeemForm").style.display=ready?"block":"none";
+}
+async function generateRedemption(){
+ const email=$("redeemEmail").value.trim().toLowerCase(),btn=$("redeemGenerate");
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return toast("اكتب بريدًا إلكترونيًا صحيحًا");
+ btn.disabled=true;btn.textContent="جارٍ إصدار الكود…";
+ try{
+  const r=await api("redemption_create",{email});
+  $("redeemCode").value=r.code;
+  $("redeemResult").style.display="block";
+  $("redeemForm").style.display="none";
+  $("redeemBalance").textContent=Number(r.remaining_points||0).toLocaleString("en-US")+" نقطة";
+  communityState.profile=communityState.profile||{};communityState.profile.xp=Number(r.remaining_points||0);
+  me.xp=Number(r.remaining_points||0);paintMe();
+  toast("تم إصدار كود الاستبدال وخصم 10,000 نقطة");
+ }catch(e){toast(e.message==="invalid_email"?"البريد الإلكتروني غير صحيح":e.message==="redemption_rate_limited"?"تجاوزت عدد محاولات إصدار الأكواد اليوم":e.message==="redemption_issue_failed"?"تعذر إصدار الكود الآن؛ لم نؤكد نجاح العملية":e.message||"تعذر إصدار الكود");}
+ finally{btn.disabled=false;btn.textContent="🔐 توليد كود الاستبدال";}
+}
+async function copyRedemptionCode(){
+ const code=$("redeemCode").value;if(!code)return;
+ try{await navigator.clipboard.writeText(code);toast("تم نسخ الكود")}
+ catch{ $("redeemCode").select();document.execCommand("copy");toast("تم نسخ الكود")}
+}
+function downloadRedemptionCode(){
+ const code=$("redeemCode").value;if(!code)return;
+ const blob=new Blob(["AQX NEXCODE - Redemption Code\\n"+code+"\\n"],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AQX-NEXCODE-Redemption-Code.txt";a.click();URL.revokeObjectURL(url);
+}
 function applyCommunityState(){
  const p=communityState.profile||{},r=rewardCounts();
  me.xp=Number(p.xp||0);me.streak=Number(p.streak||0);
@@ -478,6 +546,7 @@ function smartBack(){const ref=document.referrer;if(history.length>1&&ref)histor
 function goTop(){const b=$("up");b.classList.add("flip");snd("zip");scrollTo({top:0,behavior:"smooth"});setTimeout(()=>b.classList.remove("flip"),700)}
 addEventListener("scroll",()=>$("up").classList.toggle("show",scrollY>500),{passive:true});
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{snd("tab");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t.dataset.p))});
+if(document.querySelector('[data-p="redeem"]'))document.querySelector('[data-p="redeem"]').addEventListener("click",renderRedemption);
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{snd("tab");document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("sel",x===b));filter=b.dataset.f;renderReviews()});
 document.querySelectorAll(".act").forEach(b=>b.addEventListener("click",()=>snd("like")));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m&&m.id!=="adForced")m.classList.remove("open")}));
