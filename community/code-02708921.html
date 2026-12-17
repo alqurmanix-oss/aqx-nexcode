@@ -299,7 +299,7 @@ async function guestIdentity(){
  }
  return {guest_id:guestId,guest_token:token};
 }
-async function api(action,p={}){const identity=await guestIdentity();const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action,...identity,...p})});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"تعذر الاتصال بالمجتمع");return d}
+async function api(action,p={}){const identity=await guestIdentity();const r=await fetch(COMMUNITY_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:AQX_PUBLIC_KEY,Authorization:"Bearer "+AQX_PUBLIC_KEY},body:JSON.stringify({action,...p,...identity})});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"تعذر الاتصال بالمجتمع");return d}
 async function load(){
  const [o,r,s]=await Promise.allSettled([api("overview"),api("rooms"),api("community_state")]);
  data=o.status==="fulfilled"?o.value:{metrics:{},reviews:[]};
