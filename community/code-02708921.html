@@ -240,7 +240,7 @@ const BD=[["🌱","أول خطوة",m=>m.rev+m.rep+m.msg+m.room+m.idea>0],["✍�
 const lvlOf=x=>Math.min(5,Math.floor(Math.sqrt(x/25)));
 async function xpAdd(n,why){await refreshCommunityState();toast("+"+n+" نقطة · "+why)}
 function rewardCounts(){const counts={};(communityState.my_rewards||[]).forEach(x=>counts[x.action_key]=(counts[x.action_key]||0)+1);return counts}
-async function refreshCommunityState(){try{communityState=await api("community_state");applyCommunityState();}catch(e){toast("تعذر تحديث بيانات المجتمع")}}
+async function refreshCommunityState(){try{communityState=await api("community_state");applyCommunityState();paintMe();}catch(e){toast("تعذر تحديث بيانات المجتمع")}}
 function applyCommunityState(){
  const p=communityState.profile||{},r=rewardCounts();
  me.xp=Number(p.xp||0);me.streak=Number(p.streak||0);
@@ -259,8 +259,19 @@ async function daily(){
   $("chest").disabled=!!r.gift_claimed;
   $("chestT").textContent=r.gift_claimed?"عُد غدًا لهدية جديدة":"افتح هديتك اليومية";
   $("chestS").textContent=r.gift_claimed?"هديتك اليوم وصلت ✓":"نقاط مفاجئة بانتظارك";
-  if(Number(r.gift_points||0)>0){S.gift&&snd("gift");done("🎁","هديتك: "+r.gift_points+" نقطة!","عُد غدًا لهدية جديدة وحافظ على سلسلتك.","مبروك، هديتك اليوم جاهزة");}
  }catch(e){$("chest").disabled=true;$("chestT").textContent="تعذر الاتصال بالهدية";$("chestS").textContent="حاول مرة أخرى بعد قليل"}
+}
+async function gift(){
+ if($("chest").disabled)return toast("هديتك اليومية استُخدمت بالفعل");
+ $("chest").disabled=true;
+ try{
+  const r=await api("gift_claim",{display_name:localStorage.getItem("aqx_community_display_name")||"زائر",avatar_id:selAv()});
+  if(!Number(r.gift_points||0))return toast("هديتك اليومية استُخدمت بالفعل");
+  me.xp=Number(r.xp||0);me.streak=Number(r.streak||0);
+  $("chestT").textContent="عُد غدًا لهدية جديدة";$("chestS").textContent="هديتك اليوم وصلت ✓";
+  S.gift&&snd("gift");done("🎁","هديتك: "+r.gift_points+" نقطة!","عُد غدًا لهدية جديدة وحافظ على سلسلتك.","مبروك، هديتك اليوم جاهزة");
+  await refreshCommunityState();
+ }catch(e){$("chest").disabled=false;toast(e.message)}
 }
 /* ===== الصور والأعلام ===== */
 const AV=[["👩🏻‍🎤","#ffe6f0"],["👩🏽","#eee8ff"],["👦🏻","#e2f1ff"],["🧑🏽‍🦱","#e2f5ed"],["🌹","#fff0ee"],["🌺","#f2ecff"],["🐱","#fff3dc"],["🌟","#fff6d9"],["🦋","#e4f4ff"],["🚀","#efe8ff"],["🦄","#ffe8f6"],["👑","#fff4cf"]];
