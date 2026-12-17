@@ -294,7 +294,7 @@ async function generateRedemption(){
   $("redeemForm").style.display="none";
   $("redeemBalance").textContent=Number(r.remaining_points||0).toLocaleString("en-US")+" نقطة";
   communityState.profile=communityState.profile||{};communityState.profile.xp=Number(r.remaining_points||0);
-  me.xp=Number(r.remaining_points||0);paintMe();
+  me.xp=Number(r.remaining_points||0);paintMe();renderRedemption();
   toast("تم إصدار كود الاستبدال وخصم 10,000 نقطة");
  }catch(e){toast(e.message==="invalid_email"?"البريد الإلكتروني غير صحيح":e.message==="redemption_rate_limited"?"تجاوزت عدد محاولات إصدار الأكواد اليوم":e.message==="redemption_issue_failed"?"تعذر إصدار الكود الآن؛ لم نؤكد نجاح العملية":e.message||"تعذر إصدار الكود");}
  finally{btn.disabled=false;btn.textContent="🔐 توليد كود الاستبدال";}
