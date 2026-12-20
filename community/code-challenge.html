@@ -1,284 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مختبر التجارب | ادخل عالماً لا تعرف ما ينتظرك فيه</title>
-<meta name="description" content="مختبر التجارب: منصة يخترع فيها الأعضاء عوالم وتجارب برمجية ويطلقونها ليدخلها الآلاف دون معرفة ما ينتظرهم. اليوم مشارك، وغداً صاحب تجربة.">
-<meta name="keywords" content="مختبر التجارب, مختبر المطورين, تجارب أكواد, عوالم تفاعلية, تجارب برمجية, منصة مطورين">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f3ecff">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ff">
+<meta name="description" content="مختبر التجارب AQX: ادخل تجارب تفاعلية، اتخذ قرارات تغيّر مسارها، وابتكر عوالمك الخاصة.">
 <meta name="color-scheme" content="light">
-<link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+<link rel="canonical" href="https://aqx-nexcode.alqurmanix.com/community/code-challenge.html">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="مختبر التجارب | ادخل عالماً لا تعرف ما ينتظرك فيه">
-<meta property="og:description" content="الأعضاء يخترعون العوالم، والآخرون يدخلونها بلا خريطة. اليوم مشارك وغداً صاحب تجربة.">
-<meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7ac6'/%3E%3Cstop offset='1' stop-color='%237b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M26 14h12v4l-2 3v9l9 16c1 3-1 6-4 6H23c-3 0-5-3-4-6l9-16v-9l-2-3z' fill='%23fff'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"مختبر التجارب","inLanguage":"ar","description":"منصة عوالم وتجارب برمجية يخترعها الأعضاء ويطلقونها للآخرين."}</script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<meta property="og:title" content="مختبر التجارب | AQX NEXCODE">
+<meta property="og:description" content="لا تشاهد التجربة من الخارج. ادخلها وغيّر نتيجتها.">
+<title>مختبر التجارب | AQX NEXCODE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a2150;--soft:#6c6394;--pink:#ff7ac6;--vio:#7b5cff;--mint:#4fe3c1;--sun:#ffc86b;--glass:rgba(255,255,255,.62);--r:28px}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff4fb 0%,#efe8ff 45%,#e4f8f3 100%);min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);line-height:1.8;user-select:none}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
-.b1{width:46vmax;height:46vmax;background:#ffc2e6;top:-12vmax;right:-10vmax}
-.b2{width:40vmax;height:40vmax;background:#c9bbff;bottom:-10vmax;left:-8vmax;animation-delay:-6s}
-.b3{width:28vmax;height:28vmax;background:#a8f2de;top:40%;left:30%;animation-delay:-11s}
-@keyframes drift{to{transform:translate(6vmax,-4vmax) scale(1.15)}}
-nav{position:sticky;top:10px;z-index:50;margin:10px auto 0;width:min(1100px,94%);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--glass);backdrop-filter:blur(16px);border-radius:60px;box-shadow:0 10px 40px rgba(123,92,255,.15)}
-.logo{font-weight:900;font-size:1.25rem;display:flex;gap:8px;align-items:center}
-.logo i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--vio));display:grid;place-items:center;font-style:normal;font-size:.9rem}
-.nav-r{display:flex;gap:8px;align-items:center}
-button,.btn{font-family:inherit;cursor:pointer;border:0}
-.btn{padding:10px 22px;border-radius:40px;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio));box-shadow:0 8px 24px rgba(123,92,255,.35);transition:.25s;text-decoration:none;display:inline-block}
-.btn:hover{transform:translateY(-3px) scale(1.04)}
-.btn.ghost{background:#fff;color:var(--vio);box-shadow:0 6px 18px rgba(123,92,255,.15)}
-.round{width:42px;height:42px;border-radius:50%;background:#fff;font-size:1.1rem;box-shadow:0 6px 18px rgba(123,92,255,.18)}
-section{width:min(1100px,92%);margin:0 auto;padding:70px 0}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:82vh}
-.tag{display:inline-block;padding:6px 16px;border-radius:30px;background:#fff;color:var(--vio);font-weight:800;font-size:.9rem;box-shadow:0 6px 18px rgba(123,92,255,.15)}
-h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.25;font-weight:900;margin:16px 0}
-.grad{background:linear-gradient(90deg,var(--pink),var(--vio),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--soft);font-size:1.15rem;max-width:520px}
-.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.orbit{position:relative;aspect-ratio:1;width:100%;max-width:460px;margin:auto}
-.ring{position:absolute;inset:0;border:2px dashed rgba(123,92,255,.3);border-radius:50%;animation:spin 30s linear infinite}
-.ring.r2{inset:14%;animation-duration:20s;animation-direction:reverse;border-color:rgba(255,122,198,.4)}
-.ring.r3{inset:30%;animation-duration:14s;border-color:rgba(79,227,193,.5)}
-.ring span{position:absolute;top:-18px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);animation:spin 30s linear infinite reverse}
-.r2 span{animation-duration:20s;animation-direction:normal}.r3 span{animation-duration:14s;animation-direction:reverse}
-.core{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--pink) 45%,var(--vio));box-shadow:0 0 60px rgba(255,122,198,.7);display:grid;place-items:center;font-size:2.6rem;cursor:pointer;animation:pulse 3s infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.1)}}
-h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;margin-bottom:10px}
-.sub{color:var(--soft);max-width:620px;margin-bottom:34px}
-.flow{position:relative;display:flex;flex-direction:column;gap:26px}
-.step{width:min(560px,100%);padding:26px;border-radius:var(--r);background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(123,92,255,.12);transition:.3s}
-.step:nth-child(odd){align-self:flex-start;transform:rotate(-1.5deg)}
-.step:nth-child(even){align-self:flex-end;transform:rotate(1.5deg)}
-.step:hover{transform:rotate(0) translateY(-6px)}
-.step b{font-size:2rem;display:block}
-.step h3{font-weight:800;margin:4px 0}.step p{color:var(--soft)}
-.worlds{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
-.world{width:min(300px,100%);padding:24px;border-radius:var(--r) 60px var(--r) var(--r);background:#fff;box-shadow:0 14px 40px rgba(123,92,255,.14);cursor:pointer;transition:.3s;position:relative;overflow:hidden}
-.world:nth-child(3n+2){margin-top:34px}.world:nth-child(3n){margin-top:12px}
-.world::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.25;top:-40px;left:-40px}
-.world:hover{transform:translateY(-10px) rotate(-1deg)}
-.world .em{font-size:2.4rem;position:relative}
-.world h3{font-weight:800;position:relative}
-.world small{color:var(--soft);display:block;position:relative}
-.mist{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:20px;background:#f3ecff;color:var(--vio);font-weight:700;font-size:.8rem;position:relative}
-.stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.stat{flex:1 1 180px;text-align:center;padding:24px;border-radius:var(--r);background:var(--glass);backdrop-filter:blur(12px)}
-.stat b{font-size:2.4rem;font-weight:900;display:block}
-.cta-box{text-align:center;padding:50px 24px;border-radius:44px;background:linear-gradient(135deg,rgba(255,122,198,.25),rgba(123,92,255,.25));box-shadow:0 20px 60px rgba(123,92,255,.2)}
-footer{text-align:center;color:var(--soft);padding:30px 0 90px;font-size:.9rem}
-.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio));box-shadow:0 10px 26px rgba(123,92,255,.45);transition:opacity .3s,transform .3s}
-#up{left:20px;opacity:0;pointer-events:none;transform:translateY(20px)}
-#up.show{opacity:1;pointer-events:auto;transform:none}
-#up.flip{animation:flip .8s}
-@keyframes flip{to{transform:rotateX(360deg) scale(1.15)}}
-#back{right:20px;display:none;background:#fff;color:var(--vio)}
-#back.show{display:block}
-.modal{position:fixed;inset:0;z-index:80;background:rgba(80,60,150,.35);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
-.modal.open{display:grid}
-.card{width:min(460px,100%);background:#fff;border-radius:34px;padding:28px;box-shadow:0 30px 80px rgba(60,30,150,.35);animation:pop .4s}
-@keyframes pop{from{transform:scale(.8);opacity:0}}
-.card input,.card textarea,.card select{width:100%;margin:6px 0 14px;padding:12px 16px;border-radius:16px;border:2px solid #e6dcff;font-family:inherit;font-size:1rem;user-select:text;background:#faf7ff;color:var(--ink)}
-.card label{font-weight:800}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;padding:12px 24px;border-radius:30px;box-shadow:0 10px 30px rgba(123,92,255,.3);font-weight:800;z-index:90;display:none}
-@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center;min-height:auto}.lead{margin:auto}.cta{justify-content:center}.orbit{max-width:320px}.step:nth-child(n){align-self:stretch}nav .btn{padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+:root{--ink:#28234b;--muted:#77738f;--purple:#7657e8;--pink:#ed76b8;--mint:#32bfa7;--gold:#d99b38;--line:#e9e5f5;--paper:#fff;--wash:#f8f7fc;--lav:#f0edff;--shadow:0 18px 55px rgba(67,48,130,.09);--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbfaff 0%,#f5f8ff 52%,#f4fbf9 100%);line-height:1.75;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{width:min(1160px,92%);margin:auto}.top{position:sticky;top:8px;z-index:20;margin:10px auto 0;width:min(1160px,94%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid rgba(255,255,255,.85);border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(60,48,110,.08)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.08rem}.brandmark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f4c5e3,#c9c0ff);font-size:22px}.navlinks{display:flex;gap:5px;align-items:center}.navlinks a{padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:700;font-size:.88rem}.navlinks a:hover{background:var(--lav);color:var(--purple)}.btn{border:0;border-radius:14px;padding:11px 18px;background:linear-gradient(120deg,var(--purple),#a078ec);color:white;font-weight:800;box-shadow:0 8px 22px rgba(118,87,232,.2);transition:.2s}.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}.btn.secondary{background:#fff;color:var(--purple);border:1px solid #e7e0ff;box-shadow:none}.btn.soft{background:var(--lav);color:var(--purple);box-shadow:none}.btn.small{padding:8px 12px;font-size:.85rem}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.hero{padding:68px 0 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #eee9ff;border-radius:999px;padding:6px 13px;color:var(--purple);font-weight:800;font-size:.83rem}.live-dot{width:8px;height:8px;border-radius:50%;background:#42c6a6;box-shadow:0 0 0 5px #e3faf3}h1{font-size:clamp(2.3rem,5.7vw,4.7rem);line-height:1.22;margin:17px 0 15px;font-weight:900;letter-spacing:-1.6px}.gradient{background:linear-gradient(100deg,#8b64ed,#dc70b4 58%,#38bca7);color:transparent;background-clip:text}.hero p{font-size:1.08rem;color:var(--muted);max-width:590px;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}.hero-note{font-size:.8rem;color:#89849e;margin-top:14px}.portal{position:relative;min-height:390px;border-radius:34px;background:radial-gradient(circle at 50% 42%,#fff 0 10%,#eeeaff 36%,#e5f7f3 75%,#f9eaf4 100%);border:1px solid white;box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden}.portal:before,.portal:after{content:"";position:absolute;border:1px solid rgba(118,87,232,.2);border-radius:50%;width:310px;height:310px;animation:rotate 28s linear infinite}.portal:after{width:235px;height:235px;border-style:dashed;animation-direction:reverse;animation-duration:19s}.orbit{position:absolute;width:365px;height:365px;border:1px dashed rgba(237,118,184,.35);border-radius:50%;animation:rotate 40s linear infinite}.planet{position:absolute;top:15px;left:50%;transform:translateX(-50%);font-size:25px}.portal-core{position:relative;z-index:2;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,white,#e9dfff 50%,#c3b5f4);box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 70px rgba(132,101,225,.25);font-size:58px;animation:breathe 4s ease-in-out infinite}.orbit-label{position:absolute;z-index:3;padding:7px 12px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(60,48,110,.09);font-size:.78rem;font-weight:800}.ol1{top:17%;right:8%}.ol2{bottom:16%;right:9%}.ol3{bottom:18%;left:7%}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(1.06)}}section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{font-size:clamp(1.5rem,3vw,2.25rem);margin:0;font-weight:900}.section-head p{color:var(--muted);margin:4px 0 0;font-size:.92rem}.text-link{color:var(--purple);font-weight:800;font-size:.9rem}.control-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:190px;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:12px 42px 12px 14px;outline:0}.search:before{content:"⌕";position:absolute;right:15px;top:2px;font-size:25px;color:#9188b2}.search input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#b5a4f4;box-shadow:0 0 0 3px #f0ecff}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 13px;border-radius:12px;font-weight:700;font-size:.84rem}.filter.active{background:var(--lav);border-color:#ded5ff;color:var(--purple)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.exp-card{background:#fff;border:1px solid #efedf5;border-radius:22px;overflow:hidden;box-shadow:0 8px 25px rgba(53,45,98,.045);transition:.22s;display:flex;flex-direction:column;min-height:280px}.exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.card-art{height:118px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#f5e9ff,#e4f8f3)}.card-art:before,.card-art:after{content:"";position:absolute;border:1px solid rgba(118,87,232,.15);border-radius:50%;width:170px;height:170px}.card-art:after{width:110px;height:110px;border-style:dashed}.card-art span{z-index:1;font-size:48px;filter:drop-shadow(0 8px 10px rgba(70,50,130,.15))}.card-art.pink{background:linear-gradient(135deg,#fff0f7,#f0eaff)}.card-art.mint{background:linear-gradient(135deg,#e7fbf5,#eaf0ff)}.card-art.gold{background:linear-gradient(135deg,#fff6e4,#f8eaff)}.card-content{padding:16px;display:flex;flex-direction:column;flex:1}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#8c87a0;font-size:.75rem}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#f2efff;color:#7458cf;font-size:.72rem;font-weight:800}.card-content h3{font-size:1.05rem;margin:9px 0 5px}.card-content p{color:var(--muted);font-size:.84rem;margin:0 0 14px;line-height:1.7}.card-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.card-bottom small{color:#8c87a0}.empty{grid-column:1/-1;text-align:center;padding:35px 15px;border:1px dashed #dcd5ef;border-radius:20px;color:var(--muted);background:rgba(255,255,255,.65)}.empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.how{padding:19px;border-radius:19px;background:#fff;border:1px solid #efedf5}.how i{font-style:normal;font-size:27px}.how b{display:block;margin:8px 0 3px}.how p{font-size:.82rem;color:var(--muted);margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature{padding:24px;border-radius:24px;background:#fff;border:1px solid #efedf5;box-shadow:0 8px 25px rgba(53,45,98,.04)}.feature h3{margin:0 0 6px}.feature p{margin:0;color:var(--muted);font-size:.9rem}.feature-icon{font-size:30px}.callout{padding:30px;border-radius:27px;background:linear-gradient(120deg,#f1ebff,#e8f9f4 70%,#fff1f7);border:1px solid white;display:flex;justify-content:space-between;align-items:center;gap:20px}.callout h2{margin:0 0 4px;font-size:1.7rem}.callout p{margin:0;color:var(--muted)}footer{padding:35px 0 55px;color:#8b879d;font-size:.82rem;text-align:center}.footlinks{display:flex;justify-content:center;gap:17px;margin-top:8px}.footlinks a{color:var(--purple);font-weight:700}.modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(48,39,86,.28);backdrop-filter:blur(9px);padding:18px;overflow:auto;place-items:center}.modal.open{display:grid}.dialog{width:min(720px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border-radius:25px;padding:23px;box-shadow:0 25px 90px rgba(45,35,95,.22);animation:appear .2s ease}@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.985)}}.dialog-top{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:15px}.dialog-top h2{font-size:1.35rem;margin:0}.close{border:0;background:#f5f3fa;color:#69627f;border-radius:11px;width:38px;height:38px;font-size:20px}.field{margin:13px 0}.field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fcfbff;outline:0;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.field small{display:block;color:#918ca2;margin-top:4px;font-size:.75rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dialog-actions{display:flex;justify-content:flex-start;gap:9px;flex-wrap:wrap;margin-top:18px}.experiment-view{width:min(790px,100%)}.scene{padding:22px;border-radius:20px;background:linear-gradient(140deg,#f5efff,#effaf7);border:1px solid #eee8fb}.scene-art{font-size:52px;text-align:center;margin:4px 0 10px}.scene h3{font-size:1.25rem;margin:0 0 7px}.scene p{color:#68637f;margin:0}.progress{height:7px;background:#efedf5;border-radius:99px;overflow:hidden;margin:17px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#8b6ce9,#47c4aa);border-radius:99px;transition:width .3s}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.choice{padding:14px;text-align:right;border:1px solid #e9e4f4;border-radius:15px;background:#fff;color:var(--ink);font-weight:700;transition:.18s}.choice:hover{border-color:#b8a8f2;background:#faf8ff;transform:translateY(-2px)}.choice span{display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:4px}.result{margin-top:15px;padding:15px;border-radius:15px;background:#effaf6;border:1px solid #d9f1e9}.result b{display:block;margin-bottom:4px}.result p{margin:0;color:#56776d;font-size:.88rem}.tiny{font-size:.76rem;color:#8e899f}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;background:#30284e;color:white;padding:11px 18px;border-radius:13px;box-shadow:var(--shadow);transition:.22s;font-size:.87rem;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.local-tag{background:#fff6e7;color:#98651c}.my-list{display:grid;gap:10px}.my-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:12px 14px;border-radius:15px}.my-item b{display:block}.my-item small{color:var(--muted)}.kbd{background:#f2efff;color:#7257ce;padding:2px 7px;border-radius:6px;font-weight:800}.hidden{display:none!important}
+@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:46px}.hero-copy{text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.portal{min-height:320px}.grid{grid-template-columns:repeat(2,1fr)}.how-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top{padding:8px 10px}.brand{font-size:.94rem}.brandmark{width:37px;height:37px}.top>.btn{padding:9px 11px;font-size:.8rem}.hero{padding:38px 0 25px}.portal{min-height:270px}.orbit{width:260px;height:260px}.portal:before{width:230px;height:230px}.portal:after{width:175px;height:175px}.portal-core{width:112px;height:112px;font-size:45px}.ol1{right:3%;top:12%}.ol2{right:2%;bottom:12%}.ol3{left:2%;bottom:13%}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.callout{align-items:flex-start;flex-direction:column;padding:22px}.form-grid,.choices{grid-template-columns:1fr}.dialog{padding:17px}.hero h1{font-size:2.55rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header class="top">
+  <a class="brand" href="#home"><span class="brandmark">🧪</span><span>AQX <span class="gradient">مختبر التجارب</span></span></a>
+  <nav class="navlinks" aria-label="التنقل"><a href="#discover">اكتشف</a><a href="#how">كيف يعمل</a><a href="#my-lab">مساحتي</a></nav>
+  <button class="btn" id="createTop">＋ ابتكر تجربة</button>
+</header>
 
-<nav>
-  <div class="logo"><i>🧪</i> مختبر التجارب</div>
-  <div class="nav-r">
-    <button class="round" id="mute" aria-label="الصوت">🔊</button>
-    <button class="btn" data-open>اخترع عالمك</button>
-  </div>
-</nav>
-
-<section class="hero">
-  <div>
-    <span class="tag">✨ فكرة أول مرة تحصل</span>
-    <h1>ادخل <span class="grad">عالماً</span> مش عارف إيه اللي مستنيك فيه</h1>
-    <p class="lead">هنا مفيش تجارب جاهزة من الإدارة بس. أي عضو يقدر يخترع عالم كامل، يطلقه، ويدخله آلاف الناس من غير خريطة. اليوم مشارك، وبكرة صاحب التجربة.</p>
-    <div class="cta">
-      <a href="#worlds" class="btn">استكشف العوالم 🚀</a>
-      <button class="btn ghost" data-open>ابدأ اختراعك 🪄</button>
+<main id="home" class="shell">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="live-dot"></i> مساحة تفاعلية مفتوحة للاكتشاف</span>
+      <h1>لا تشاهد التجربة من الخارج… <span class="gradient">غيّر نتيجتها.</span></h1>
+      <p>كل دخول يفتح احتمالًا جديدًا. اتخذ قرارًا، اكشف معلومة، تعاون مع الآخرين، أو ابتكر عالمًا بقواعدك أنت. لا توجد نتيجة مكتوبة قبل أن تبدأ.</p>
+      <div class="hero-actions"><button class="btn" id="surpriseBtn">افاجئني بتجربة ←</button><a class="btn secondary" href="#discover">استكشف التجارب</a></div>
+      <div class="hero-note">تجارب العرض الحالية تفاعلية محلية؛ لا يتم إرسال بياناتك إلى خادم في هذه النسخة.</div>
     </div>
-  </div>
-  <div class="orbit" aria-hidden="true">
-    <div class="ring"><span>🌌</span></div>
-    <div class="ring r2"><span>🧬</span></div>
-    <div class="ring r3"><span>🎮</span></div>
-    <div class="core" id="core">🧪</div>
-  </div>
-</section>
+    <div class="portal" aria-label="بوابة المختبر">
+      <div class="orbit"><span class="planet">✦</span></div><div class="portal-core">🧪</div>
+      <span class="orbit-label ol1">عوالم مجهولة</span><span class="orbit-label ol2">قرارات حقيقية داخل التجربة</span><span class="orbit-label ol3">أفكار تتحول إلى عوالم</span>
+    </div>
+  </section>
 
-<section>
-  <h2>رحلتك في <span class="grad">أربع محطات</span></h2>
-  <p class="sub">مش قايمة مميزات، دي دورة حياة: بتدخل مجهول، وتطلع مخترع.</p>
-  <div class="flow">
-    <div class="step"><b>🚪</b><h3>1. ادخل بعيون مغمضة</h3><p>اختار باب من غير ما تعرف وراه إيه. الغموض هو اللعبة.</p></div>
-    <div class="step"><b>🧩</b><h3>2. جرّب وشارك</h3><p>تتفاعل مع التجربة، تكتشف قواعدها، وتسيب أثرك فيها.</p></div>
-    <div class="step"><b>🛠️</b><h3>3. اخترع عالمك</h3><p>بتحول اللي اتعلمته لعالم من تصميمك: كود، قواعد، وسر.</p></div>
-    <div class="step"><b>🌠</b><h3>4. أطلقه للجميع</h3><p>عالمك يتفتح للآلاف، وانت تشوف الناس بتدخله لأول مرة.</p></div>
-  </div>
-</section>
+  <section id="discover">
+    <div class="section-head"><div><h2>اختر بابك… أو اترك المختبر يختار</h2><p>كل تجربة لها قواعد ومسارات ونتائج مختلفة.</p></div><span class="pill">✦ معرض التجارب</span></div>
+    <div class="control-row"><div class="search"><input id="searchInput" type="search" placeholder="ابحث عن تجربة أو عالم…" aria-label="ابحث عن تجربة"></div><div class="filters" id="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="mystery">غموض</button><button class="filter" data-filter="team">تعاون</button><button class="filter" data-filter="choice">قرارات</button><button class="filter" data-filter="creation">ابتكار</button></div></div>
+    <div class="grid" id="experimentGrid" aria-live="polite"></div>
+  </section>
 
-<section id="worlds">
-  <h2>عوالم <span class="grad">لحظة بلحظة</span></h2>
-  <p class="sub">دي عوالم من صنع الأعضاء. اضغط على أي واحد وادخله.</p>
-  <div class="worlds" id="worldList" aria-live="polite"></div>
-</section>
+  <section id="how">
+    <div class="section-head"><div><h2>المختبر ليس لعبة ذات نهاية واحدة</h2><p>إنه دورة مستمرة: تجربة ← أثر ← اكتشاف ← تجربة جديدة.</p></div></div>
+    <div class="how-grid">
+      <article class="how"><i>🚪</i><b>ادخل المجهول</b><p>ابدأ دون كشف كل التفاصيل، واكتشف القواعد أثناء اللعب.</p></article>
+      <article class="how"><i>🧭</i><b>اتخذ قرارك</b><p>اختياراتك تغيّر المشهد والنتيجة والمسار التالي.</p></article>
+      <article class="how"><i>🧩</i><b>اترك أثرًا</b><p>حلّ، معلومة، أو فكرة تصبح جزءًا من التجربة.</p></article>
+      <article class="how"><i>🌱</i><b>اصنع ما بعدها</b><p>حوّل ما تعلمته إلى تجربة جديدة من ابتكارك.</p></article>
+    </div>
+  </section>
 
-<section>
-  <div class="stats" id="stats"></div>
-</section>
+  <section class="split">
+    <article class="feature"><div class="feature-icon">🧬</div><h3>تجارب تتفرع</h3><p>ليست مجرد أسئلة وإجابات. لكل قرار أثر، وقد يفتح بابًا لم يكن ظاهرًا في البداية.</p></article>
+    <article class="feature"><div class="feature-icon">🪄</div><h3>أنت صانع العالم</h3><p>حدد الفكرة والقواعد والهدف والمفاجأة. أنشئ مسودة قابلة للتطوير قبل إطلاقها للآخرين.</p></article>
+  </section>
 
-<section>
-  <div class="cta-box">
-    <h2>جاهز تبقى <span class="grad">صاحب تجربة</span>؟</h2>
-    <p class="sub" style="margin:0 auto 22px">ابدأ بفكرة صغيرة، والمختبر يكمّل.</p>
-    <button class="btn" data-open>أطلق أول عالم 🎈</button>
-  </div>
-</section>
+  <section id="my-lab">
+    <div class="section-head"><div><h2>مساحتي في المختبر</h2><p>مسوداتك وتجاربك المحفوظة على هذا الجهاز فقط في النسخة الحالية.</p></div><button class="btn soft small" id="createMine">＋ تجربة جديدة</button></div>
+    <div class="feature"><div id="myExperiments" class="my-list"><div class="empty"><b>مساحتك لسه فاضية</b>ابتكر أول تجربة، وستظهر هنا كمسودة محلية.</div></div></div>
+  </section>
 
-<footer>صُنع بحب ✨ مختبر التجارب © <span id="yr"></span></footer>
+  <section>
+    <div class="callout"><div><h2>عندك فكرة لا تشبه أي تجربة؟</h2><p>حوّلها إلى عالم له قواعده، ثم جهّزها للمرحلة التالية.</p></div><button class="btn" id="createBottom">ابدأ ابتكارك الآن</button></div>
+  </section>
+</main>
 
-<button class="fab" id="back" aria-label="رجوع">➡️</button>
-<button class="fab" id="up" aria-label="للأعلى">⬆️</button>
+<footer class="shell">AQX NEXCODE · مختبر التجارب <div class="footlinks"><a href="https://aqx-nexcode.alqurmanix.com/community/code-02708921.html">العودة إلى المجتمع</a><a href="#home">العودة للأعلى</a></div><p>نسخة تصميم تفاعلية مستقلة — لا تتطلب حسابًا موحدًا.</p></footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="card">
-    <h2 style="font-size:1.6rem">🪄 اخترع عالمك</h2>
-    <label>اسم العالم</label><input id="wTitle" maxlength="40" placeholder="مثلاً: مدينة الأصوات الضايعة">
-    <label>وصف سري (ملمح بس)</label><textarea id="wDesc" rows="2" maxlength="120" placeholder="لمحة غامضة"></textarea>
-    <label>درجة الغموض</label>
-    <select id="wMist"><option>هادئ</option><option>غامض</option><option>مجنون</option></select>
-    <div style="display:flex;gap:10px"><button class="btn" id="wGo">أطلقه 🚀</button><button class="btn ghost" id="wX">إلغاء</button></div>
+<div class="modal" id="experimentModal" role="dialog" aria-modal="true" aria-labelledby="expTitle">
+  <div class="dialog experiment-view"><div class="dialog-top"><div><span class="pill" id="expCategory">تجربة</span><h2 id="expTitle">عنوان التجربة</h2><div class="tiny" id="expMeta"></div></div><button class="close" data-close="experimentModal" aria-label="إغلاق">×</button></div><div class="progress"><span id="expProgress" style="width:0%"></span></div><div id="sceneHost"></div><div class="dialog-actions"><button class="btn secondary" id="restartExp">إعادة التجربة</button><button class="btn soft" id="leaveExp">إنهاء والخروج</button></div></div>
+</div>
+
+<div class="modal" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+  <div class="dialog"><div class="dialog-top"><div><span class="pill">ورشة الابتكار</span><h2 id="createTitle">ابنِ تجربة من خيالك</h2><div class="tiny">أنشئ مخططًا متكاملًا. لا يتم نشره للعامة في هذه المرحلة.</div></div><button class="close" data-close="createModal" aria-label="إغلاق">×</button></div>
+    <form id="createForm">
+      <div class="field"><label for="worldTitle">اسم التجربة *</label><input id="worldTitle" maxlength="55" required placeholder="مثلاً: آخر محطة قبل الصفر"></div>
+      <div class="field"><label for="worldPremise">الفكرة الأساسية *</label><textarea id="worldPremise" maxlength="500" required placeholder="ما الموقف الذي سيدخل إليه المشاركون؟ وما الشيء غير المتوقع؟"></textarea><small>اكتب الفكرة كما لو أنك تفتح بابًا ولا تكشف كل الأسرار.</small></div>
+      <div class="form-grid">
+        <div class="field"><label for="worldType">طبيعة التجربة</label><select id="worldType"><option value="mystery">غموض واكتشاف</option><option value="team">تعاون جماعي</option><option value="choice">قرارات متفرعة</option><option value="creation">ابتكار وبناء</option></select></div>
+        <div class="field"><label for="worldTime">المدة المقترحة</label><select id="worldTime"><option>5–10 دقائق</option><option>يوم واحد</option><option>عدة أيام</option><option>مستمرة وتتطور</option></select></div>
+      </div>
+      <div class="field"><label for="worldRules">قواعد العالم</label><textarea id="worldRules" maxlength="500" placeholder="ما المسموح؟ ما الممنوع؟ وما حدود التجربة؟"></textarea></div>
+      <div class="field"><label for="worldGoal">ما الذي يعتبر نجاحًا؟</label><input id="worldGoal" maxlength="180" placeholder="مثلاً: الوصول إلى حل يوافق عليه المشاركون"></div>
+      <div class="field"><label for="worldReveal">المفاجأة أو نقطة التحول</label><textarea id="worldReveal" maxlength="350" placeholder="ما الشيء الذي يتغير أو ينكشف لاحقًا؟"></textarea></div>
+      <div class="dialog-actions"><button class="btn" type="submit">حفظ المسودة</button><button class="btn secondary" type="button" data-close="createModal">إلغاء</button></div>
+      <p class="tiny">الحفظ محلي على هذا الجهاز فقط. لا يوجد نشر أو مشاركة عامة أو اتصال بقاعدة بيانات الآن.</p>
+    </form>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+
+<div class="modal" id="draftModal" role="dialog" aria-modal="true" aria-labelledby="draftTitle">
+  <div class="dialog"><div class="dialog-top"><div><span class="pill">مسودتك</span><h2 id="draftTitle">تفاصيل التجربة</h2></div><button class="close" data-close="draftModal" aria-label="إغلاق">×</button></div><div id="draftDetails"></div><div class="dialog-actions"><button class="btn secondary" id="copyDraft">نسخ ملخص التجربة</button><button class="btn soft" id="deleteDraft">حذف المسودة</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ===== إعدادات الربط: اترك الفراغ = بيانات تجريبية. املأها = يتبدل تلقائياً للمحرك الحقيقي ===== */
-window.LAB_CONFIG={
-  API_URL:'',      // مثال: https://xxxx.supabase.co/rest/v1
-  API_KEY:'',      // المفتاح العام (anon) فقط، لا تضع مفتاحاً سرياً أبداً
-  WORLDS_PATH:'/worlds',
-  STATS_PATH:'/lab_stats'
-};
-/* بيانات المحرك التجريبي */
-const DEMO={worlds:[
- {title:'مدينة الأصوات الضايعة',emoji:'🎧',author:'نور',players:1280,mist:'غامض',color:'#ff7ac6'},
- {title:'الغابة اللي بتكتب كود',emoji:'🌳',author:'كريم',players:940,mist:'مجنون',color:'#4fe3c1'},
- {title:'قهوة آخر الكون',emoji:'☕',author:'سلمى',players:2210,mist:'هادئ',color:'#ffc86b'},
- {title:'متاهة الألوان',emoji:'🌈',author:'ياسين',players:670,mist:'غامض',color:'#7b5cff'},
- {title:'مكتبة الأسرار المقلوبة',emoji:'📚',author:'هدى',players:1530,mist:'مجنون',color:'#ff9a76'}
-],stats:{worlds:5,players:6630,creators:5,entries:48200}};
-
+(function(){
+"use strict";
 const $=s=>document.querySelector(s);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=n=>Number(n||0).toLocaleString('ar-EG');
-
-/* طبقة الاتصال: تختار الحقيقي أو التجريبي تلقائياً */
-const Engine={
-  live(){return !!(LAB_CONFIG.API_URL&&LAB_CONFIG.API_KEY)},
-  async req(path,opt={}){
-    const r=await fetch(LAB_CONFIG.API_URL+path,{...opt,headers:{apikey:LAB_CONFIG.API_KEY,Authorization:'Bearer '+LAB_CONFIG.API_KEY,'Content-Type':'application/json',...(opt.headers||{})}});
-    if(!r.ok)throw new Error(r.status);return r.json();
-  },
-  async worlds(){
-    if(this.live()){try{return await this.req(LAB_CONFIG.WORLDS_PATH+'?select=*&order=players.desc&limit=12')}catch(e){}}
-    return DEMO.worlds;
-  },
-  async stats(){
-    if(this.live()){try{const s=await this.req(LAB_CONFIG.STATS_PATH+'?select=*&limit=1');if(s[0])return s[0]}catch(e){}}
-    return DEMO.stats;
-  },
-  async create(w){
-    if(this.live()){try{await this.req(LAB_CONFIG.WORLDS_PATH,{method:'POST',body:JSON.stringify(w),headers:{Prefer:'return=minimal'}});return true}catch(e){return false}}
-    DEMO.worlds.unshift(w);DEMO.stats.worlds++;return true;
-  }
-};
-
-/* الصوت */
-let AC,muted=false,lastSay=0;
-const ctx=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
-function chime(){
-  if(muted)return;try{const a=ctx(),t=a.currentTime;
-  [660,880,1175,1568].slice(0,2+Math.floor(Math.random()*3)).forEach((f,i)=>{
-    const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*(1+Math.random()*.03);
-    g.gain.setValueAtTime(0,t+i*.07);g.gain.linearRampToValueAtTime(.12,t+i*.07+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.07+.5);
-    o.connect(g).connect(a.destination);o.start(t+i*.07);o.stop(t+i*.07+.55)})}catch(e){}
+const STORE="aqx_lab_drafts_v2";
+const experiments=[
+{id:"silent-city",title:"مدينة فقدت صوتها",type:"mystery",label:"غموض واكتشاف",emoji:"🏙️",tone:"pink",intro:"استيقظت المدينة على صمت كامل. لا أصوات، لا إشارات، ولا أحد يعرف متى بدأ كل ذلك. أمامك ثلاث وسائل لاكتشاف السبب، لكن اختيارك الأول سيحدد ما ستراه بعده.",steps:[
+{title:"أول خيط",text:"في ساحة المدينة تجد ثلاثة أشياء: ساعة متوقفة، رسالة ممزقة، ومصباح يضيء رغم انقطاع الكهرباء. أيها تفحص؟",choices:[["الساعة","قد تقودك إلى لحظة بداية الصمت."],["الرسالة","قد تكشف شخصًا يعرف أكثر مما يقول."],["المصباح","قد يفتح طريقًا لم يكن موجودًا."]]},
+{title:"ما وراء العلامة",text:"تكتشف أن الأشياء الثلاثة مرتبطة بمبنى قديم. لكن الباب لا يفتح إلا بإشارة واحدة.",choices:[["أطرق الباب ثلاث مرات","يأتيك رد من الداخل."],["أبحث عن مدخل آخر","تجد ممرًا تحت الأرض."],["أترك علامة للآخرين","تبدأ المدينة في استقبال إشارات جديدة."]]},
+{title:"القرار الأخير",text:"تظهر الحقيقة: الصمت ليس عطلًا، بل تجربة أطلقها سكان المدينة لحماية سر مشترك. ماذا تفعل؟",choices:[["أكشف السر للجميع","تستعيد المدينة أصواتها، لكن السر يصبح ملكًا للجميع."],["أحافظ على السر","تستمر المدينة في الصمت، ويبدأ عهد جديد من الثقة."],["أقترح حلًا ثالثًا","تبتكر المدينة لغة إشارات لم تكن موجودة."]]}
+],finish:"لم تكن هناك إجابة واحدة صحيحة. مسارك صنع نسخة مختلفة من المدينة. هذه هي فكرة المختبر: القرار يترك أثرًا."},
+{id:"last-resource",title:"آخر مورد على الأرض",type:"team",label:"تعاون وتفاوض",emoji:"🌍",tone:"mint",intro:"في محطة بعيدة، تبقى وحدة طاقة واحدة تكفي لإنقاذ مشروع واحد فقط. أمامك ثلاثة احتياجات متساوية الأهمية. لا توجد معلومات كافية، وعليك أن تقرر ما الذي يجب إنقاذه أولًا.",steps:[
+{title:"تحديد الأولوية",text:"المحطة تعرض ثلاثة ملفات، لكن كل ملف يكشف جانبًا مختلفًا من الأزمة.",choices:[["أفحص ملف الماء","تكتشف أن الأزمة قد تكون أقرب مما توقعت."],["أفحص ملف الغذاء","تظهر سلسلة اعتماد غير متوقعة."],["أفحص ملف الطاقة","تعرف أن المورد قد يكفي إذا تغيرت الخطة."]]},
+{title:"تكوين التحالف",text:"شخصان يقدمان اقتراحين متعارضين. يمكنك أن تجمعهما أو تختار أحدهما.",choices:[["أجمع الاقتراحين","تظهر خطة مشتركة تحتاج تنازلًا."],["أختار الخطة الأسرع","تكسب وقتًا وتتحمل مخاطرة أكبر."],["أطلب معلومة إضافية","تتأخر قليلًا لكن تقل مساحة المجهول."]]},
+{title:"توزيع المورد",text:"حان وقت القرار. كيف تستخدم الوحدة الأخيرة؟",choices:[["أخصصها لحل واحد","نتيجة واضحة وسريعة، لكن أثرها محدود."],["أقسمها بين المشاريع","فرصة نجاة للجميع مع مخاطرة أن لا يكفي أحد."],["أعيد تصميم النظام","محاولة صعبة قد تخلق موردًا جديدًا."]]}
+],finish:"أنت لم تختر موردًا فقط؛ اخترت فلسفة التعامل مع الأزمات. في تجربة جماعية حقيقية ستتغير النتيجة بتفاوض المشاركين معًا."},
+{id:"minute-market",title:"سوق الدقيقة الأخيرة",type:"choice",label:"قرارات متفرعة",emoji:"⏳",tone:"gold",intro:"سوق غريب لا يبيع الأشياء بالمال. كل صفقة تكلفك شيئًا من وقتك أو ذاكرتك أو فرصتك القادمة. أمامك دقيقة لتختار ما يستحق.",steps:[
+{title:"العرض الأول",text:"يعرض عليك البائع خريطة لأي مكان، مقابل ذكرى سعيدة واحدة. هل تقبل؟",choices:[["أقبل الصفقة","تحصل على الخريطة، لكن عليك اختيار ذكرى تتخلى عنها."],["أرفض وأساوم","يخفض البائع السعر ويكشف معلومة عن السوق."],["أبحث عن بائع آخر","تكتشف أن السوق يتغير مع كل خطوة."]]},
+{title:"الفرصة الثانية",text:"تجد بابًا يفتح مرة واحدة فقط. خلفه شيء لا تعرفه.",choices:[["أفتح الباب فورًا","تدخل إلى فرصة غير مضمونة."],["أراقب من بعيد","تلاحظ علامة تساعدك على الاختيار."],["أدع شخصًا آخر يختار","تتغير التجربة لأنك شاركت القرار."]]},
+{title:"المقايضة النهائية",text:"آخر صفقة: يمكنك الاحتفاظ بما جمعت أو مبادلته ببداية جديدة.",choices:[["أحتفظ بما لدي","تغادر ومعك ما اكتسبته."],["أبادل كل شيء","تبدأ من الصفر لكن بفرصة مختلفة."],["أصنع صفقة جديدة","تبتكر قاعدة لم تكن موجودة في السوق."]]}
+],finish:"انتهت الدقيقة، لكن أثر كل صفقة يظل جزءًا من قصتك. جرّب مسارًا آخر لترى كيف يتغير العالم."},
+{id:"impossible-machine",title:"آلة لا تعمل إلا بفكرة",type:"creation",label:"ابتكار وبناء",emoji:"⚙️",tone:"pink",intro:"أمامك آلة مجهولة لا تحتوي على أزرار أو تعليمات. لا تستجيب للقوة ولا للكود المعتاد. يقول النقش عليها: صمّم ما ينقصك أولًا.",steps:[
+{title:"فهم الآلة",text:"تلاحظ ثلاث فتحات: واحدة للوقت، وأخرى للذاكرة، وثالثة لشيء لم تسمّه الآلة بعد.",choices:[["أبدأ برسم مخطط","تكتشف أن شكل النظام أهم من مكوناته."],["أجرب تركيبًا عشوائيًا","تظهر استجابة قصيرة تكشف نمطًا."],["أبحث عن مستخدم سابق","تعثر على ملاحظة ناقصة من تجربة قديمة."]]},
+{title:"اختراع المكوّن",text:"الآلة تحتاج إلى مكوّن غير موجود. ما أول خطوة؟",choices:[["أعيد استخدام شيء قديم","تكتشف وظيفة جديدة لمكوّن مألوف."],["أصمم مكوّنًا من الصفر","تفتح مسارًا جديدًا لكنه أصعب."],["أدمج فكرتين","ينشأ حل هجين لم يكن متوقعًا."]]},
+{title:"تشغيل النموذج",text:"النموذج جاهز. كيف تختبره؟",choices:[["اختبار آمن محدود","تتعلم ببطء وتقلل المخاطر."],["اختبار كامل","تصل إلى نتيجة أسرع مع احتمال فشل أكبر."],["أدعو آخرين للمراجعة","تكتشف عيوبًا لم ترها وحدك."]]}
+],finish:"الآلة لم تكن تنتظر قطعة مفقودة؛ كانت تنتظر طريقة تفكير جديدة. الآن أصبحت أنت صاحب النموذج."}
+];
+let current=null,stepIndex=0,history=[],activeDraft=null;
+const typeNames={mystery:"غموض",team:"تعاون",choice:"قرارات",creation:"ابتكار"};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
+function openModal(id){$("#"+id).classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(id){$("#"+id).classList.remove("open");if(!document.querySelector(".modal.open"))document.body.style.overflow=""}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.querySelector(".modal.open");if(m)closeModal(m.id)}});
+function renderExperiments(){
+ const q=$("#searchInput").value.trim().toLowerCase(),f=document.querySelector(".filter.active").dataset.filter;
+ const rows=experiments.filter(x=>(f==="all"||x.type===f)&&(!q||(x.title+" "+x.intro+" "+x.label).toLowerCase().includes(q)));
+ $("#experimentGrid").innerHTML=rows.length?rows.map(x=>'<article class="exp-card"><div class="card-art '+x.tone+'"><span>'+x.emoji+'</span></div><div class="card-content"><div class="card-meta"><span class="pill">'+x.label+'</span><span>تجربة تفاعلية</span></div><h3>'+x.title+'</h3><p>'+x.intro.slice(0,105)+'…</p><div class="card-bottom"><small>3 محطات · أكثر من مسار</small><button class="btn small" data-play="'+x.id+'">ادخل التجربة ←</button></div></div></article>').join(""):'<div class="empty"><b>لم نعثر على تجربة بهذا الوصف</b>جرّب كلمة أخرى أو غيّر التصنيف.</div>';
 }
-function whoosh(){
-  if(muted)return;try{const a=ctx(),t=a.currentTime,n=a.sampleRate*1.1,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
-  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
-  f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2600,t+.8);
-  const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
-  s.connect(f).connect(g).connect(a.destination);s.start(t)}catch(e){}
+function showScene(){
+ const total=current.steps.length,done=stepIndex>=total;
+ $("#expProgress").style.width=(done?100:Math.round(stepIndex/total*100))+"%";
+ if(done){
+  $("#sceneHost").innerHTML='<div class="scene"><div class="scene-art">🌠</div><h3>اكتملت رحلتك</h3><p>'+current.finish+'</p><div class="result"><b>ملخص مسارك</b><p>'+history.map((h,i)=>(i+1)+". "+h).join(" · ")+'</p></div></div><div class="dialog-actions"><button class="btn" id="againBtn">جرّب مسارًا جديدًا</button><button class="btn secondary" id="shareResult">نسخ نتيجة التجربة</button></div>';
+  $("#againBtn").onclick=()=>{stepIndex=0;history=[];showScene()};
+  $("#shareResult").onclick=()=>copyText("أنهيت تجربة "+current.title+" في مختبر AQX. مساري: "+history.join(" ← "));
+  return;
+ }
+ const s=current.steps[stepIndex];
+ $("#sceneHost").innerHTML='<div class="scene"><div class="scene-art">'+current.emoji+'</div><div class="tiny">المحطة '+(stepIndex+1)+' من '+total+'</div><h3>'+s.title+'</h3><p>'+s.text+'</p></div><div class="choices">'+s.choices.map((c,i)=>'<button class="choice" data-choice="'+i+'">'+c[0]+'<span>'+c[1]+'</span></button>').join("")+'</div><div id="choiceResult"></div>';
+ $("#sceneHost").querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{
+  const c=s.choices[Number(b.dataset.choice)];history.push(c[0]);$("#choiceResult").innerHTML='<div class="result"><b>أثر قرارك</b><p>'+c[1]+'</p><button class="btn small" id="nextStep" style="margin-top:12px">'+(stepIndex===total-1?"اكتشف النتيجة":"تابع إلى المحطة التالية")+' ←</button></div>';
+  $("#sceneHost").querySelectorAll("[data-choice]").forEach(x=>x.disabled=true);
+  $("#nextStep").onclick=()=>{stepIndex++;showScene()};
+ });
 }
-const lines=['يلا بينا!','حلو أوي!','هاي هاي','تجربة جديدة','ياسلام عليك','عظمة!','كمّل كمّل'];
-function say(){
-  if(muted||!('speechSynthesis' in window)||Date.now()-lastSay<1800)return;lastSay=Date.now();
-  const u=new SpeechSynthesisUtterance(lines[Math.floor(Math.random()*lines.length)]);
-  const v=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));
-  u.voice=v.find(x=>/female|hoda|salma|zariyah|laila|maryam|amira/i.test(x.name))||v[0]||null;
-  u.lang='ar-EG';u.pitch=1.7;u.rate=1.05;u.volume=.8;speechSynthesis.cancel();speechSynthesis.speak(u);
+function startExperiment(id){
+ current=experiments.find(x=>x.id===id);if(!current)return;stepIndex=0;history=[];
+ $("#expTitle").textContent=current.title;$("#expCategory").textContent=current.label;$("#expMeta").textContent="تجربة توضيحية · قراراتك تغيّر مسارك";
+ showScene();openModal("experimentModal");
 }
-const tap=()=>{chime();say()};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.world,.core,.step'))tap()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)startExperiment(b.dataset.play)});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderExperiments()});
+$("#searchInput").addEventListener("input",renderExperiments);
+$("#surpriseBtn").onclick=()=>{const x=experiments[Math.floor(Math.random()*experiments.length)];startExperiment(x.id)};
+$("#leaveExp").onclick=()=>closeModal("experimentModal");
+$("#restartExp").onclick=()=>{stepIndex=0;history=[];showScene()};
 
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
-
-/* العرض */
-async function render(){
-  const [w,s]=await Promise.all([Engine.worlds(),Engine.stats()]);
-  $('#worldList').innerHTML=w.map((x,i)=>`<div class="world" data-i="${i}" style="--c:${/^#[0-9a-f]{3,8}$/i.test(x.color)?x.color:'#7b5cff'}"><div class="em">${esc(x.emoji||'🌐')}</div><h3>${esc(x.title)}</h3><small>من تصميم ${esc(x.author)} · ${num(x.players)} دخلوه</small><span class="mist">${esc(x.mist)}</span></div>`).join('');
-  $('#stats').innerHTML=[['🌍',s.worlds,'عالم'],['🧑‍🚀',s.players,'مستكشف'],['🛠️',s.creators??s.worlds,'مخترع'],['🚪',s.entries,'دخول']].map(a=>`<div class="stat"><span style="font-size:1.8rem">${a[0]}</span><b>${num(a[1])}</b>${a[2]}</div>`).join('');
+function getDrafts(){try{const a=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveDrafts(a){try{localStorage.setItem(STORE,JSON.stringify(a));return true}catch(e){toast("تعذر الحفظ على هذا الجهاز");return false}}
+function openCreate(){$("#createForm").reset();openModal("createModal")}
+["#createTop","#createMine","#createBottom"].forEach(s=>$(s).onclick=openCreate);
+$("#createForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const draft={id:"draft-"+Date.now(),title:$("#worldTitle").value.trim(),premise:$("#worldPremise").value.trim(),type:$("#worldType").value,time:$("#worldTime").value,rules:$("#worldRules").value.trim(),goal:$("#worldGoal").value.trim(),reveal:$("#worldReveal").value.trim(),createdAt:new Date().toISOString()};
+ if(draft.title.length<3||draft.premise.length<12){toast("اكتب اسمًا وفكرة أوضح للتجربة");return}
+ const all=getDrafts();all.unshift(draft);
+ if(saveDrafts(all)){closeModal("createModal");renderDrafts();toast("تم حفظ مسودتك على هذا الجهاز ✨")}
+});
+function renderDrafts(){
+ const all=getDrafts(),root=$("#myExperiments");
+ root.innerHTML=all.length?all.map(d=>'<div class="my-item"><div><b>🧪 '+escapeHtml(d.title)+'</b><small>'+typeNames[d.type]+' · '+new Date(d.createdAt).toLocaleDateString("ar-EG")+' · مسودة محلية</small></div><button class="btn soft small" data-draft="'+d.id+'">عرض التفاصيل</button></div>').join(""):'<div class="empty"><b>مساحتك لسه فاضية</b>ابتكر أول تجربة، وستظهر هنا كمسودة محلية.</div>';
 }
-$('#worldList').addEventListener('click',e=>{const c=e.target.closest('.world');if(c)toast('🎉 دخلت العالم... بالتوفيق في الغموض!')});
-
-/* النافذة */
-const modal=$('#modal');
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>modal.classList.add('open'));
-$('#wX').onclick=()=>modal.classList.remove('open');
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-$('#wGo').onclick=async()=>{
-  const title=$('#wTitle').value.trim().slice(0,40);if(!title){toast('اكتب اسم العالم الأول 😉');return}
-  const ok=await Engine.create({title,emoji:'✨',author:'أنت',players:0,mist:$('#wMist').value,color:'#ff7ac6',description:$('#wDesc').value.trim().slice(0,120)});
-  modal.classList.remove('open');$('#wTitle').value=$('#wDesc').value='';
-  toast(ok?'🚀 اتطلق عالمك!':'حصل خطأ، جرّب تاني');if(ok)render();
-};
-
-/* الأسهم */
-const up=$('#up'),back=$('#back');
-addEventListener('scroll',()=>up.classList.toggle('show',scrollY>500),{passive:true});
-up.onclick=()=>{up.classList.remove('flip');void up.offsetWidth;up.classList.add('flip');whoosh();scrollTo({top:0,behavior:'smooth'})};
-if(document.referrer||history.length>1){back.classList.add('show')}
-back.onclick=()=>{if(history.length>1)history.back();else if(document.referrer)location.href=document.referrer};
-$('#mute').onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';if(muted)speechSynthesis&&speechSynthesis.cancel()};
-$('#yr').textContent=new Date().getFullYear();
-
-/* حماية خفيفة (الحماية الحقيقية تكون في قاعدة البيانات) */
-if(top!==self)top.location=self.location;
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&/[IJC]/i.test(e.key))||(e.ctrlKey&&/u/i.test(e.key)))e.preventDefault()});
-if('speechSynthesis' in window)speechSynthesis.getVoices();
-render();
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let selectedDraft=null;
+$("#myExperiments").addEventListener("click",e=>{const b=e.target.closest("[data-draft]");if(!b)return;selectedDraft=getDrafts().find(d=>d.id===b.dataset.draft);if(!selectedDraft)return;
+ $("#draftTitle").textContent=selectedDraft.title;
+ $("#draftDetails").innerHTML='<div class="scene"><span class="pill">'+typeNames[selectedDraft.type]+'</span><h3>'+escapeHtml(selectedDraft.title)+'</h3><p>'+escapeHtml(selectedDraft.premise)+'</p></div><div class="field"><label>المدة</label><div>'+escapeHtml(selectedDraft.time)+'</div></div><div class="field"><label>القواعد</label><div>'+escapeHtml(selectedDraft.rules||"لم تحدد بعد")+'</div></div><div class="field"><label>معيار النجاح</label><div>'+escapeHtml(selectedDraft.goal||"لم يحدد بعد")+'</div></div><div class="field"><label>نقطة التحول</label><div>'+escapeHtml(selectedDraft.reveal||"لم تحدد بعد")+'</div></div><p class="tiny">هذه مسودة محفوظة محليًا وليست تجربة منشورة.</p>';
+ openModal("draftModal");
+});
+$("#copyDraft").onclick=()=>{if(!selectedDraft)return;copyText(["اسم التجربة: "+selectedDraft.title,"الفكرة: "+selectedDraft.premise,"النوع: "+typeNames[selectedDraft.type],"المدة: "+selectedDraft.time,"القواعد: "+selectedDraft.rules,"النجاح: "+selectedDraft.goal,"نقطة التحول: "+selectedDraft.reveal].join("\n"))};
+$("#deleteDraft").onclick=()=>{if(!selectedDraft)return;saveDrafts(getDrafts().filter(d=>d.id!==selectedDraft.id));selectedDraft=null;closeModal("draftModal");renderDrafts();toast("تم حذف المسودة من هذا الجهاز")};
+async function copyText(text){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text)}else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("تم نسخ النص")}catch(e){toast("تعذر النسخ؛ يمكنك تحديد النص يدويًا")}}
+renderExperiments();renderDrafts();
+})();
 </script>
 </body>
 </html>
